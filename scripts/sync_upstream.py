@@ -4,10 +4,6 @@
 from __future__ import annotations
 
 import sys
-import json
-import ipaddress
-import re
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -69,59 +65,6 @@ def sync() -> int:
             raise RuleError(f"failed to fetch {name} ({upstream_path}): {exc}") from exc
         path = ROOT / "source" / "upstream" / source_name
         pending.append((path, normalize_list(text, upstream_path, kind)))
-
-    # Build a single global GeoIP snapshot from upstream country-code lists.
-    # There is no equivalent geo-lite global GeoIP list, so only the full
-    # aggregate is published. China is omitted to keep the Global policy from
-    # shadowing the China direct-IP rules.
-    api_url = "https://api.github.com/repos/MetaCubeX/meta-rules-dat/contents/geo/geoip?ref=meta"
-    request = Request(api_url, headers={"User-Agent": "fisholv-rules-sync/1.0", "Accept": "application/vnd.github+json"})
-    try:
-        with urlopen(request, timeout=30) as response:
-            entries = json.loads(response.read().decode("utf-8"))
-    except (URLError, TimeoutError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise RuleError(f"failed to list upstream GeoIP country files: {exc}") from exc
-    country_files = sorted(
-        entry["name"] for entry in entries
-        if entry.get("type") == "file"
-        and re.fullmatch(r"[a-z]{2}\.list", entry.get("name", ""))
-        and entry["name"] != "cn.list"
-    )
-    if not country_files:
-        raise RuleError("upstream GeoIP country file listing is empty")
-
-    def fetch_country(filename: str) -> tuple[str, str]:
-        upstream_path = f"geo/geoip/{filename}"
-        url = f"{UPSTREAM_ROOT}/{upstream_path}"
-        req = Request(url, headers={"User-Agent": "fisholv-rules-sync/1.0"})
-        try:
-            with urlopen(req, timeout=45) as response:
-                text = response.read().decode("utf-8")
-        except (URLError, TimeoutError, UnicodeDecodeError) as exc:
-            raise RuleError(f"failed to fetch global GeoIP source {upstream_path}: {exc}") from exc
-        return filename, normalize_list(text, upstream_path, "ip")
-
-    fetched: dict[str, str] = {}
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        futures = {pool.submit(fetch_country, filename): filename for filename in country_files}
-        for future in as_completed(futures):
-            filename, content = future.result()
-            fetched[filename] = content
-    aggregate_lines = ["# Synced from MetaCubeX/meta-rules-dat (meta/geo/geoip country-code lists; cn excluded)"]
-    networks: dict[int, list[ipaddress.IPv4Network | ipaddress.IPv6Network]] = {4: [], 6: []}
-    for filename in country_files:
-        for line in fetched[filename].splitlines()[1:]:
-            prefix, value, *_extra = line.split(",")
-            network = ipaddress.ip_network(value)
-            networks[network.version].append(network)
-    # Country files contain many adjacent and nested CIDRs. Collapse them by
-    # address family to represent the exact same union with fewer QX rules.
-    for version, prefix in ((4, "IP-CIDR"), (6, "IP-CIDR6")):
-        collapsed = ipaddress.collapse_addresses(networks[version])
-        aggregate_lines.extend(f"{prefix},{network},no-resolve" for network in collapsed)
-    if len(aggregate_lines) == 1:
-        raise RuleError("global GeoIP aggregate is empty")
-    pending.append((ROOT / "source" / "upstream" / "global-ip-full.list", "\n".join(aggregate_lines) + "\n"))
 
     # Do not partially replace snapshots if any upstream fetch or parse failed.
     for path, content in pending:

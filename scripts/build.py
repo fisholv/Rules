@@ -64,12 +64,18 @@ def build() -> int:
         category.get("quantumultx") for category in CATEGORIES if category.get("quantumultx") is not None
     }
     output_dir = ROOT / "QuantumultX" / "Rules"
-    # Retire the former overseas names after the terminology change.
-    for legacy_name in ("OverseasFull.list", "OverseasLite.list"):
-        legacy_path = output_dir / legacy_name
-        if legacy_path.exists() and legacy_path not in expected_outputs:
-            legacy_path.unlink()
-            print(f"removed obsolete {legacy_path.relative_to(ROOT)}")
+    # Remove the retired global rule sets and source snapshots.
+    retired_paths = [
+        output_dir / f"{name}.list"
+        for name in ("GlobalDomainFull", "GlobalDomainLite", "GlobalIPFull", "GlobalFull")
+    ] + [
+        ROOT / "source" / "upstream" / name
+        for name in ("global-domain-full.list", "global-domain-lite.list", "global-ip-full.list")
+    ]
+    for retired_path in retired_paths:
+        if retired_path.exists() and retired_path not in expected_outputs:
+            retired_path.unlink()
+            print(f"removed retired {retired_path.relative_to(ROOT)}")
 
     for category in CATEGORIES:
         rules = compile_category(category)

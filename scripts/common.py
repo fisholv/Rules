@@ -48,20 +48,11 @@ UPSTREAM_EXTRAS = (
     ("ChinaLite", "geo-lite/geosite/cn.list", "cn-lite.list", "domain", "direct"),
     ("ChinaIPFull", "geo/geoip/cn.list", "cn-ip-full.list", "ip", "direct"),
     ("ChinaIPLite", "geo-lite/geoip/cn.list", "cn-ip-lite.list", "ip", "direct"),
-    (
-        "GlobalDomainFull",
-        "geo/geosite/geolocation-!cn.list",
-        "global-domain-full.list",
-        "domain",
-        "Proxy",
-    ),
-    ("GlobalDomainLite", "geo-lite/geosite/proxy.list", "global-domain-lite.list", "domain", "Proxy"),
 )
 
 COMBINED_CATEGORIES = (
     ("ChinaCombinedFull", ("cn-full.list", "cn-ip-full.list"), "direct"),
     ("ChinaCombinedLite", ("cn-lite.list", "cn-ip-lite.list"), "direct"),
-    ("GlobalFull", ("global-domain-full.list", "global-ip-full.list"), "Proxy"),
 )
 
 CATEGORIES = (
@@ -96,14 +87,6 @@ CATEGORIES = (
         }
         for name, upstream_path, source_name, _kind, policy in UPSTREAM_EXTRAS
     ),
-    {
-        "name": "GlobalIPFull",
-        "source": ROOT / "source" / "upstream" / "global-ip-full.list",
-        "policy": "Proxy",
-        "quantumultx": ROOT / "QuantumultX" / "Rules" / "GlobalIPFull.list",
-        "fallback": True,
-        "qx_notes": ("Upstream: MetaCubeX/meta-rules-dat country-code GeoIP lists; cn excluded.",),
-    },
     *(
         {
             "name": name,
