@@ -49,7 +49,7 @@ Gemini 归入 Google，Muse 归入 Meta，Grok 归入 X，不单独生成规则�
 
 完整/精简规则都是独立可选项：通常选择一份中国域名、一份中国 IP 和一份海外域名规则即可，不要同时加载同一类的完整版与精简版。未命中已加载规则的流量最终由 QX 的 `FINAL,Proxy` 兜底。
 
-MetaCubeX 完整 `cn` 域名分类超过 10 万条，精简版约 6,855 条。上游没有与完整 `geolocation-!cn` 同范围的精简海外分类；`geo-lite/geosite/proxy` 约 1,629 条，是常见代理域名集合，并不覆盖所有非中国域名。若想要更完整的海外域名匹配，选择 OverseasFull；若只需要常见代理域名，选择 OverseasLite。海外 IP 兜底由 `FINAL,Proxy` 承担，不维护“所有非中国 IP”的反向网段列表。
+当前构建后，ChinaFull 约 108,222 条域名规则，ChinaLite 约 6,458 条；OverseasFull 约 26,730 条，OverseasLite 约 5,030 条。上游没有与完整 `geolocation-!cn` 同范围的精简海外分类；`geo-lite/geosite/proxy` 是代理用途的域名集合，并不覆盖所有非中国域名。若想要更完整的海外域名匹配，选择 OverseasFull；若只需要代理用途的精简集合，选择 OverseasLite。另需留意，ChinaIPLite 当前约 7,513 条 CIDR，反而多于 ChinaIPFull 的约 5,404 条；“lite”表示上游精简数据分支，不保证每个分类都比完整源更少条目。海外 IP 兜底由 `FINAL,Proxy` 承担，不维护“所有非中国 IP”的反向网段列表。
 
 ## Quantumult X 配置
 
