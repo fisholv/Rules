@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -71,7 +72,20 @@ def parse_qx_rules(path: Path) -> list[tuple[str, str, str]]:
 
 
 def validate() -> int:
+    failure_names: set[str] = set()
+    for filename in (".upstream-sync-failures.json", ".rule-build-failures.json"):
+        failure_path = ROOT / filename
+        if failure_path.is_file():
+            failure_names.update(
+                item["name"] for item in json.loads(failure_path.read_text(encoding="utf-8"))
+            )
+
+    active_categories = []
     for category in CATEGORIES:
+        if category["name"] in failure_names:
+            print(f"skipped validation for {category['name']}: previous QX rule file retained")
+            continue
+        active_categories.append(category)
         expected = compile_category(category)
         qx_path = category["quantumultx"]
         generated = parse_qx_rules(qx_path)
@@ -108,7 +122,7 @@ def validate() -> int:
         extra = "zero mcc460 entries" if category.get("forbid_mcc460") else "no mcc460 constraint"
         print(f"  no duplicates, valid QX syntax, {extra}")
 
-    validate_cross_category_overlaps()
+    validate_cross_category_overlaps(active_categories)
     return 0
 
 
@@ -124,9 +138,9 @@ def _rule_covers_value(rule, other) -> bool:
     return False
 
 
-def validate_cross_category_overlaps() -> None:
-    compiled = {category["name"]: compile_category(category) for category in CATEGORIES}
-    category_by_name = {category["name"]: category for category in CATEGORIES}
+def validate_cross_category_overlaps(categories: list[dict]) -> None:
+    compiled = {category["name"]: compile_category(category) for category in categories}
+    category_by_name = {category["name"]: category for category in categories}
     names = list(compiled)
     overlap_counts: Counter[tuple[str, str]] = Counter()
 
