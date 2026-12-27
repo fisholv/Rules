@@ -30,6 +30,7 @@
 | `Claude` | `anthropic` | Claude。 |
 | `Meta` | `meta` | Meta 服务，包含 Muse 相关域名。 |
 | `X` | `x` | X 服务，包含 Grok 相关域名。 |
+| `OKX` | `okx` | 欧易交易平台及相关服务。 |
 | `Apple` · `Microsoft` | `apple` · `microsoft` | Apple 与 Microsoft 服务。 |
 | `Bilibili` · `Steam` · `PayPal` | 同名上游分类 | 哔哩哔哩、Steam、PayPal。 |
 | `YouTube` · `Spotify` · `GitHub` | 同名上游分类 | YouTube、Spotify、GitHub。 |
@@ -39,12 +40,8 @@
 
 | 规则 | 内容 | 适用场景 |
 |:--|:--|:--|
-| `ChinaFull` | 完整版域名 | 只需要中国域名直连规则。 |
-| `ChinaLite` | 精简版域名 | 只需要精简中国域名规则。 |
-| `ChinaIPFull` | 完整版 IPv4 / IPv6 | 只需要中国 IP 直连规则。 |
-| `ChinaIPLite` | 精简版 IPv4 / IPv6 | 只需要精简中国 IP 规则。 |
-| `ChinaCombinedFull` | 完整版域名 + IP | 一份规则覆盖中国域名与 IP。 |
-| `ChinaCombinedLite` | 精简版域名 + IP | 一份精简规则覆盖中国域名与 IP。 |
+| `ChinaDomain` | 中国域名 | 使用 mihomo 上游 `geo/geosite/cn.list`。 |
+| `ChinaIP` | 中国 IPv4 / IPv6 | 使用 mihomo 上游 `geo/geoip/cn.list`。 |
 
 中国规则的策略名为 `direct`。
 
@@ -54,12 +51,8 @@
 
 | 需求 | 建议选择 |
 |:--|:--|
-| 中国域名和 IP 都要直连，尽量精简 | `ChinaCombinedLite` |
-| 中国域名和 IP 都要直连，使用完整集 | `ChinaCombinedFull` |
-| 想分别控制中国域名与 IP | `ChinaFull` / `ChinaLite` 搭配 `ChinaIPFull` / `ChinaIPLite`，各选一份 |
+| 中国域名和 IP 都要直连 | `ChinaDomain` 与 `ChinaIP` 分别加载 |
 | 未命中前面规则的流量走代理 | 在配置末尾设置 `FINAL,Proxy` |
-
-> 同一组完整与精简版本不要同时加载。`lite` 是上游数据分支名称，不保证所有分类的规则条数都比完整版少；例如中国 IP 精简源当前可能包含更多 CIDR。
 
 ## 推荐加载顺序
 
@@ -68,7 +61,7 @@ Quantumult X 按规则顺序匹配。VoWiFi 和具体服务放前面，较宽的
 1. `VoWiFi`
 2. `GPT`、`Claude`、`Bilibili`、`Steam`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
 3. `Apple`、`Microsoft`、`Meta`、`Google`
-4. 中国规则：一份合并版，或一份域名版加一份 IP 版
+4. `ChinaDomain`、`ChinaIP`
 5. 最后由 `[filter_local]` 中的 `FINAL,Proxy` 处理未命中流量
 
 分类之间可能存在上游域名重叠，例如 Google 与 YouTube、Microsoft 与 Azure 托管域名；X 分类包含 Grok。Gemini 归入 Google，Muse 归入 Meta，Grok 归入 X，均不单独拆分。
@@ -77,14 +70,16 @@ Quantumult X 按规则顺序匹配。VoWiFi 和具体服务放前面，较宽的
 
 ## 配置示例
 
-将选用的规则 URL 加入 `[filter_remote]`。下面示例使用 VoWiFi 和中国精简合并版；按需增删服务规则：
+将选用的规则 URL 加入 `[filter_remote]`。下面示例使用 VoWiFi、中国域名/IP 规则和 OKX；按需增删服务规则：
 
 ```ini
 [filter_remote]
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/VoWiFi.list, tag=VoWiFi, force-policy=VoWiFi, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/GPT.list, tag=GPT, force-policy=GPT, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Claude.list, tag=Claude, force-policy=Claude, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaCombinedLite.list, tag=ChinaCombinedLite, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaDomain.list, tag=ChinaDomain, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaIP.list, tag=ChinaIP, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/OKX.list, tag=OKX, force-policy=OKX, update-interval=86400, opt-parser=false, enabled=true
 ```
 
 在 `[filter_local]` 最后添加兜底规则：

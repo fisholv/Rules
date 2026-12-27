@@ -41,19 +41,15 @@ UPSTREAM_CATEGORIES = (
     ("TikTok", "tiktok"),
     ("Telegram", "telegram"),
     ("Meta", "meta"),
+    ("OKX", "okx"),
 )
 
 UPSTREAM_EXTRAS = (
-    ("ChinaFull", "geo/geosite/cn.list", "cn-full.list", "domain", "direct"),
-    ("ChinaLite", "geo-lite/geosite/cn.list", "cn-lite.list", "domain", "direct"),
-    ("ChinaIPFull", "geo/geoip/cn.list", "cn-ip-full.list", "ip", "direct"),
-    ("ChinaIPLite", "geo-lite/geoip/cn.list", "cn-ip-lite.list", "ip", "direct"),
+    ("ChinaDomain", "geo/geosite/cn.list", "cn-domain.list", "domain", "direct"),
+    ("ChinaIP", "geo/geoip/cn.list", "cn-ip.list", "ip", "direct"),
 )
 
-COMBINED_CATEGORIES = (
-    ("ChinaCombinedFull", ("cn-full.list", "cn-ip-full.list"), "direct"),
-    ("ChinaCombinedLite", ("cn-lite.list", "cn-ip-lite.list"), "direct"),
-)
+COMBINED_CATEGORIES = ()
 
 CATEGORIES = (
     {

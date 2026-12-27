@@ -67,10 +67,17 @@ def build() -> int:
     # Remove the retired global rule sets and source snapshots.
     retired_paths = [
         output_dir / f"{name}.list"
-        for name in ("GlobalDomainFull", "GlobalDomainLite", "GlobalIPFull", "GlobalFull")
+        for name in (
+            "GlobalDomainFull", "GlobalDomainLite", "GlobalIPFull", "GlobalFull",
+            "ChinaFull", "ChinaLite", "ChinaIPFull", "ChinaIPLite",
+            "ChinaCombinedFull", "ChinaCombinedLite",
+        )
     ] + [
         ROOT / "source" / "upstream" / name
-        for name in ("global-domain-full.list", "global-domain-lite.list", "global-ip-full.list")
+        for name in (
+            "global-domain-full.list", "global-domain-lite.list", "global-ip-full.list",
+            "cn-full.list", "cn-lite.list", "cn-ip-full.list", "cn-ip-lite.list",
+        )
     ]
     for retired_path in retired_paths:
         if retired_path.exists() and retired_path not in expected_outputs:
