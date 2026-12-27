@@ -97,7 +97,7 @@ AI 分类分为 `AI-CN` 和 `AI`：前者建议直连，后者策略由客户端
 - [小火箭使用说明](Shadowrocket/README.md)
 - [Clash 使用说明](Clash/README.md)
 
-三个客户端使用相同的规则源。QX 使用客户端配置中的 `force-policy` 指定策略；小火箭在 `RULE-SET` 引用中指定策略；Clash 在主配置中通过 `RULE-SET` 指定策略。规则文件自身不写死代理策略。
+三个客户端使用相同的规则源。QX 文件包含分类默认策略，导入时可通过「策略偏好」或 `force-policy` 覆盖；小火箭在 `RULE-SET` 引用中指定策略；Clash 在主配置中通过 `RULE-SET` 指定策略。
 
 ## 免责声明
 
