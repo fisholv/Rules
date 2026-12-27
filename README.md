@@ -31,7 +31,7 @@
 | ChinaCombinedLite | 中国精简版域名 + IP | 合并版，策略为 `direct`。 |
 | GlobalDomainFull | `geo/geosite/geolocation-!cn.list` | 全球完整版域名规则，策略为 `Proxy`。 |
 | GlobalDomainLite | `geo-lite/geosite/proxy.list` | 全球精简代理域名集合；范围小于 GlobalDomainFull，策略为 `Proxy`。 |
-| GlobalIPFull | `geo/geoip/<country-code>.list`（排除 `cn.list`） | 汇总上游国家代码 GeoIP 网段，策略为 `Proxy`。 |
+| GlobalIPFull | `geo/geoip/<country-code>.list`（排除 `cn.list`） | 汇总上游国家代码 GeoIP 网段，并无损合并相邻/包含网段，策略为 `Proxy`。 |
 | GlobalFull | GlobalDomainFull + GlobalIPFull | 全球域名与 IP 合并完整版，策略为 `Proxy`。 |
 
 上游规则快照保存在 `source/upstream/`，生成的 QX 规则文件保存在 `QuantumultX/Rules/`。上游没有全球精简版 GeoIP 汇总，因此不生成 `GlobalIPLite` 或全球合并精简版；需要精简全球域名规则时可单独使用 `GlobalDomainLite`。
@@ -48,7 +48,7 @@
 4. 中国规则：从 `ChinaFull` / `ChinaLite` 与 `ChinaIPFull` / `ChinaIPLite` 中各选一份，或改用一个 `ChinaCombinedFull` / `ChinaCombinedLite`
 5. 全球规则：可选 `GlobalDomainFull` / `GlobalDomainLite`；如需全球 IP 规则，加载 `GlobalIPFull`，也可用 `GlobalFull` 一份同时覆盖全球域名和 IP
 
-Gemini 归入 Google，Muse 归入 Meta，Grok 归入 X，不单独生成规则集。每组完整版与精简版是独立选项，不要同时加载同一组的完整版和精简版。全球 IP 规则按国家代码汇总上游完整 GeoIP 列表并排除中国；未被上游分类的地址仍由最终规则处理。通常可在 `[filter_local]` 最后使用 `FINAL,Proxy`。
+Gemini 归入 Google，Muse 归入 Meta，Grok 归入 X，不单独生成规则集。每组完整版与精简版是独立选项，不要同时加载同一组的完整版和精简版。全球 IP 规则按国家代码汇总上游完整 GeoIP 列表并排除中国；生成时会对相邻和包含的 CIDR 做无损合并，保持地址并集不变。未被上游分类的地址仍由最终规则处理。通常可在 `[filter_local]` 最后使用 `FINAL,Proxy`。
 
 上游“lite”是数据分支名称，不保证每个分类的条数一定少于完整源。例如 ChinaIPLite 当前可能比 ChinaIPFull 包含更多 CIDR；生成脚本会按上游实际数据维护，不会自行删减网段。
 

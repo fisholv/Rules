@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import sys
 import json
+import ipaddress
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -107,12 +108,17 @@ def sync() -> int:
             filename, content = future.result()
             fetched[filename] = content
     aggregate_lines = ["# Synced from MetaCubeX/meta-rules-dat (meta/geo/geoip country-code lists; cn excluded)"]
-    seen_ip_rules: set[str] = set()
+    networks: dict[int, list[ipaddress.IPv4Network | ipaddress.IPv6Network]] = {4: [], 6: []}
     for filename in country_files:
         for line in fetched[filename].splitlines()[1:]:
-            if line not in seen_ip_rules:
-                aggregate_lines.append(line)
-                seen_ip_rules.add(line)
+            prefix, value, *_extra = line.split(",")
+            network = ipaddress.ip_network(value)
+            networks[network.version].append(network)
+    # Country files contain many adjacent and nested CIDRs. Collapse them by
+    # address family to represent the exact same union with fewer QX rules.
+    for version, prefix in ((4, "IP-CIDR"), (6, "IP-CIDR6")):
+        collapsed = ipaddress.collapse_addresses(networks[version])
+        aggregate_lines.extend(f"{prefix},{network},no-resolve" for network in collapsed)
     if len(aggregate_lines) == 1:
         raise RuleError("global GeoIP aggregate is empty")
     pending.append((ROOT / "source" / "upstream" / "global-ip-full.list", "\n".join(aggregate_lines) + "\n"))
