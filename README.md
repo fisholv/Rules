@@ -6,7 +6,6 @@
 
 [![Build and validate rules](https://github.com/fisholv/Rules/actions/workflows/build.yml/badge.svg)](https://github.com/fisholv/Rules/actions/workflows/build.yml)
 
-
 </div>
 
 ## 目录
