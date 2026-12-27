@@ -42,7 +42,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A source/upstream QuantumultX/Rules
           if ! git diff --cached --quiet; then
-            git commit -m "Update upstream routing rules"
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+              update_time="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+              commit_message="Automatically updated on ${update_time} (UTC+8)"
+            else
+              commit_message="Update upstream routing rules"
+            fi
+            git commit -m "$commit_message"
             git push
           fi
 
