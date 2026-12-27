@@ -31,7 +31,20 @@
 | `Meta` | `meta` | Meta 服务，包含 Muse 相关域名。 |
 | `X` | `x` | X 服务，包含 Grok 相关域名。 |
 | `OKX` | `okx` | 欧易交易平台及相关服务。 |
-| `Apple` · `Microsoft` | `apple` · `microsoft` | Apple 与 Microsoft 服务。 |
+| `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 |
+| `Apple` | `apple` | Apple 服务基础分类。 |
+| `AppleMedia` | `apple-music`、`apple-podcasts`、`apple-tvplus` | Apple 媒体服务合并分类。 |
+| `AppleServers` | `apple-pki` | Apple 证书与验证服务器。APNs 相关域名已由 Apple 分类覆盖。 |
+| `Microsoft` | `microsoft` | Microsoft 服务。 |
+| `Cloudflare` | `cloudflare` | Cloudflare 服务。 |
+| `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 |
+| `Instagram` | `instagram` | Instagram。Facebook 已由现有 `Meta` 分类覆盖。 |
+| `Netflix`、`HBO`、`PrimeVideo` | 同名上游分类 | 流媒体服务。 |
+| `OneDrive`、`Oracle`、`Reddit` | 同名上游分类 | OneDrive、Oracle、Reddit。 |
+| `WeChat` | `tencent` 中微信相关域名 | 从腾讯清单筛出 WeChat / Weixin 域名，不包含所有腾讯服务。 |
+| `Porn` | `category-porn` | 上游范围明显大于 Repcz 的小型清单。 |
+| `Bahamut`、`Blizzard`、`EA`、`Epic` | `bahamut`、`blizzard`、`ea`、`epicgames` | 直接使用上游游戏分类。 |
+| `Game`、`Nintendo`、`UBI`、`Xbox` | `category-games`、`nintendo`、`ubisoft`、`xbox` | 直接使用上游游戏分类。 |
 | `Bilibili` · `Steam` · `PayPal` | 同名上游分类 | 哔哩哔哩、Steam、PayPal。 |
 | `YouTube` · `Spotify` · `GitHub` | 同名上游分类 | YouTube、Spotify、GitHub。 |
 | `Disney` · `TikTok` · `Telegram` | 同名上游分类 | Disney、TikTok、Telegram。 |
@@ -64,19 +77,21 @@ Quantumult X 按规则顺序匹配。VoWiFi 和具体服务放前面，较宽的
 4. `ChinaDomain`、`ChinaIP`
 5. 最后由 `[filter_local]` 中的 `FINAL,Proxy` 处理未命中流量
 
-分类之间可能存在上游域名重叠，例如 Google 与 YouTube、Microsoft 与 Azure 托管域名；X 分类包含 Grok。Gemini 归入 Google，Muse 归入 Meta，Grok 归入 X，均不单独拆分。
+分类之间可能存在上游域名重叠，例如 Google 与 YouTube、Microsoft 与 Azure 托管域名；X 分类包含 Grok 和 Twitter。Gemini 归入 Google，Muse 和 Facebook 归入 Meta。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
 
 兜底规则会接住未命中以上规则的流量；若希望这些流量走代理，可在 `[filter_local]` 最后设置 `FINAL,Proxy`。无需额外维护全球规则集。
 
 ## 配置示例
 
-将选用的规则 URL 加入 `[filter_remote]`。下面示例使用 VoWiFi、中国域名/IP 规则和 OKX；按需增删服务规则：
+将选用的规则 URL 加入 `[filter_remote]`。下面示例使用 VoWiFi、中国域名/IP 规则、Apple 区域拆分和 OKX；按需增删服务规则：
 
 ```ini
 [filter_remote]
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/VoWiFi.list, tag=VoWiFi, force-policy=VoWiFi, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/GPT.list, tag=GPT, force-policy=GPT, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Claude.list, tag=Claude, force-policy=Claude, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AppleCN.list, tag=AppleCN, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Apple.list, tag=Apple, force-policy=Apple, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaDomain.list, tag=ChinaDomain, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaIP.list, tag=ChinaIP, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/OKX.list, tag=OKX, force-policy=OKX, update-interval=86400, opt-parser=false, enabled=true

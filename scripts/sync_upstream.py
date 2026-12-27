@@ -10,7 +10,15 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import ROOT, RuleError, UPSTREAM_CATEGORIES, UPSTREAM_EXTRAS, is_comment_or_blank, parse_source_line
+from common import (
+    ROOT,
+    RuleError,
+    UPSTREAM_CATEGORIES,
+    UPSTREAM_EXTRAS,
+    UPSTREAM_SOURCE_ONLY,
+    is_comment_or_blank,
+    parse_source_line,
+)
 
 UPSTREAM_ROOT = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta"
 MAX_RULE_COUNT_DROP = 0.30
@@ -22,6 +30,8 @@ def normalize_list(text: str, source: str, kind: str = "domain") -> str:
     for lineno, raw in enumerate(text.splitlines(), start=1):
         line = raw.strip()
         if not line or line.startswith(("#", ";")):
+            continue
+        if kind == "wechat" and not any(token in line.lower() for token in ("wechat", "weixin", "servicewechat")):
             continue
         if kind == "ip":
             rule = f"{'IP-CIDR6' if ':' in line else 'IP-CIDR'},{line}"
@@ -55,6 +65,9 @@ def sync() -> int:
     ] + [
         (name, upstream_path, source_name, kind)
         for name, upstream_path, source_name, kind, _policy in UPSTREAM_EXTRAS
+    ] + [
+        (source_name, upstream_path, source_name, kind)
+        for source_name, upstream_path, kind in UPSTREAM_SOURCE_ONLY
     ]
     for name, upstream_path, source_name, kind in sources:
         url = f"{UPSTREAM_ROOT}/{upstream_path}"

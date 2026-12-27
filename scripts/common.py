@@ -42,14 +42,43 @@ UPSTREAM_CATEGORIES = (
     ("Telegram", "telegram"),
     ("Meta", "meta"),
     ("OKX", "okx"),
+    ("Cloudflare", "cloudflare"),
+    ("HBO", "hbo"),
+    ("Instagram", "instagram"),
+    ("Netflix", "netflix"),
+    ("OneDrive", "onedrive"),
+    ("Oracle", "oracle"),
+    ("PrimeVideo", "primevideo"),
+    ("Reddit", "reddit"),
+    ("Bahamut", "bahamut"),
+    ("Blizzard", "blizzard"),
+    ("EA", "ea"),
+    ("Epic", "epicgames"),
+    ("Game", "category-games"),
+    ("Nintendo", "nintendo"),
+    ("UBI", "ubisoft"),
+    ("Xbox", "xbox"),
 )
 
 UPSTREAM_EXTRAS = (
     ("ChinaDomain", "geo/geosite/cn.list", "cn-domain.list", "domain", "direct"),
     ("ChinaIP", "geo/geoip/cn.list", "cn-ip.list", "ip", "direct"),
+    ("AppleCN", "geo/geosite/apple@cn.list", "apple-cn.list", "domain", "AppleCN"),
+    ("AppleServers", "geo/geosite/apple-pki.list", "apple-pki.list", "domain", "AppleServers"),
+    ("CDN", "geo/geosite/category-cdn-!cn.list", "cdn.list", "domain", "CDN"),
+    ("Porn", "geo/geosite/category-porn.list", "category-porn.list", "domain", "Porn"),
+    ("WeChat", "geo/geosite/tencent.list", "wechat.list", "wechat", "WeChat"),
 )
 
-COMBINED_CATEGORIES = ()
+UPSTREAM_SOURCE_ONLY = (
+    ("apple-music.list", "geo/geosite/apple-music.list", "domain"),
+    ("apple-podcasts.list", "geo/geosite/apple-podcasts.list", "domain"),
+    ("apple-tvplus.list", "geo/geosite/apple-tvplus.list", "domain"),
+)
+
+COMBINED_CATEGORIES = (
+    ("AppleMedia", ("apple-music.list", "apple-podcasts.list", "apple-tvplus.list"), "AppleMedia"),
+)
 
 CATEGORIES = (
     {
