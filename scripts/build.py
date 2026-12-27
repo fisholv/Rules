@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Compile client-agnostic source rules into Quantumult X lists.
-
-Shadowrocket and Clash exporters can be registered later in ENABLED_EXPORTERS
-without changing files under source/.
-"""
+"""Compile shared source rules into Quantumult X, Shadowrocket, and Clash lists."""
 
 from __future__ import annotations
 
