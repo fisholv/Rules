@@ -39,7 +39,6 @@ UPSTREAM_CATEGORIES = (
     ("TikTok", "tiktok"),
     ("Telegram", "telegram"),
     ("Meta", "meta"),
-    ("OKX", "okx"),
     ("HBO", "hbo"),
     ("Netflix", "netflix"),
     ("PrimeVideo", "primevideo"),
