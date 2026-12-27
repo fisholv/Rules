@@ -31,7 +31,7 @@ jobs:
         continue-on-error: true
         run: python scripts/sync_upstream.py
 
-      - name: Build Quantumult X rules
+      - name: Build all client rule formats
         continue-on-error: true
         run: python scripts/build.py
 
@@ -39,12 +39,12 @@ jobs:
         continue-on-error: true
         run: python scripts/validate.py
 
-      - name: Commit refreshed upstream and QX lists
+      - name: Commit refreshed upstream and generated client lists
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A source/upstream QuantumultX/Rules README.md
+          git add -A source/upstream QuantumultX Shadowrocket Clash README.md
           if ! git diff --cached --quiet; then
             update_time="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
             commit_message="Automatically updated on ${update_time} (UTC+8) [skip ci]"
