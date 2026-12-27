@@ -112,7 +112,6 @@ https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/GlobalFul
 
 如权利人认为仓库内容涉及其合法权益，请通过 GitHub Issue 提供具体文件或规则链接及权属证明。维护者核实后会尽快处理。
 
-本声明参考了 [Repcz/Tool](https://github.com/Repcz/Tool/tree/X) 的公开声明原则，并按本仓库用途重新编写。
 
 ## 自动更新与本地构建
 
