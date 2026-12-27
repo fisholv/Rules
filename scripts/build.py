@@ -77,7 +77,7 @@ def build() -> int:
             "GlobalDomainFull", "GlobalDomainLite", "GlobalIPFull", "GlobalFull",
             "ChinaFull", "ChinaLite", "ChinaIPFull", "ChinaIPLite",
             "ChinaCombinedFull", "ChinaCombinedLite", "Blizzard", "EA", "Epic", "UBI", "Xbox", "GPT", "Claude",
-        "AppleMedia", "AppleServers", "Cloudflare", "Instagram", "OneDrive", "Oracle", "WeChat", "OKX",
+        "Bilibili", "AppleMedia", "AppleServers", "Cloudflare", "Instagram", "OneDrive", "Oracle", "WeChat", "OKX",
     )
     retired_paths = [
         output_dir / f"{name}.list"

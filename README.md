@@ -42,7 +42,7 @@
 | `Apple` | `apple` | Apple 服务基础分类。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `Bahamut` | `bahamut` | 游戏服务分类；上游 `Game` 未覆盖，单独保留。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
-| `Bilibili` | `bilibili` | 哔哩哔哩。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
+| `BiliBili` | `bilibili` | 哔哩哔哩。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `Disney` | `disney` | Disney。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `Game` | `category-games` | 上游游戏分类。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
@@ -80,7 +80,7 @@
 1. `VoWiFi`
 2. `AI-CN`（直连）
 3. `AI`（按客户端策略设置）
-4. `Bilibili`、`Bahamut`、`Steam`、`Nintendo`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
+4. `BiliBili`、`Bahamut`、`Steam`、`Nintendo`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
 5. `Game`、`Apple`、`Microsoft`、`Meta`、`Google`
 6. `ChinaDomain`、`ChinaIP`
 7. 最后由客户端配置中的兜底规则处理未命中流量

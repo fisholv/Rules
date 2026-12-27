@@ -31,7 +31,7 @@ EXPORTER_OUTPUT_DIRS = {
 
 UPSTREAM_CATEGORIES = (
     ("Google", "google"),
-    ("Bilibili", "bilibili"),
+    ("BiliBili", "bilibili"),
     ("Apple", "apple"),
     ("Microsoft", "microsoft"),
     ("Steam", "steam"),
