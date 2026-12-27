@@ -116,7 +116,7 @@ def build() -> int:
     build_failure_file = ROOT / ".rule-build-failures.json"
     if build_failures:
         build_failure_file.write_text(
-            json.dumps(build_failures, ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(build_failures, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
     else:
