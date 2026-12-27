@@ -16,7 +16,7 @@ RULE-SET,https://raw.githubusercontent.com/fisholv/Rules/main/Shadowrocket/Rules
 FINAL,Proxy
 ```
 
-策略名按本机配置修改。建议 VoWiFi 在前，AI-CN 在 AI 前，AppleCN 在 Apple 前。ChinaDomain 和 ChinaIP 可分别设置为 DIRECT。
+策略名按本机配置修改。建议 VoWiFi 在前，AI-CN 在 AI 前，AppleCN 在 Apple 前，GitHub 在 Microsoft 前（Microsoft 规则包含 GitHub 域名），YouTube 在 Google 前。ChinaDomain 和 ChinaIP 可分别设置为 DIRECT。
 
 ## 规则列表
 

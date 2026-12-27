@@ -36,7 +36,7 @@ rules:
   - MATCH,Proxy
 ```
 
-请按自己的策略组名称修改末列。建议 VoWiFi、AI-CN、AI 依次靠前；AppleCN 放在 Apple 前。ChinaDomain、ChinaIP 可分别映射到 DIRECT。
+请按自己的策略组名称修改末列。建议 VoWiFi、AI-CN、AI 依次靠前；AppleCN 放在 Apple 前，GitHub 放在 Microsoft 前（Microsoft 规则包含 GitHub 域名），YouTube 放在 Google 前。ChinaDomain、ChinaIP 可分别映射到 DIRECT。
 
 ## 规则列表
 

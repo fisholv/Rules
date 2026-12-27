@@ -15,7 +15,7 @@ https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI-CN.lis
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI.list, tag=AI, force-policy=AI, update-interval=86400, opt-parser=false, enabled=true
 ```
 
-请按自己的策略组名称修改 `force-policy`。在界面导入时，开启「策略偏好」会覆盖规则行中的默认策略。建议先加载 VoWiFi，再加载 AI-CN、AI；AppleCN 放在 Apple 前。中国规则默认使用 direct。
+请按自己的策略组名称修改 `force-policy`。在界面导入时，开启「策略偏好」会覆盖规则行中的默认策略。建议先加载 VoWiFi，再加载 AI-CN、AI；AppleCN 放在 Apple 前，GitHub 放在 Microsoft 前（Microsoft 规则包含 GitHub 域名），YouTube 放在 Google 前。中国规则默认使用 direct。
 
 ## 规则列表
 

@@ -85,7 +85,7 @@
 6. `ChinaDomain`、`ChinaIP`
 7. 最后由客户端配置中的兜底规则处理未命中流量
 
-AI 分类分为 `AI-CN` 和 `AI`：前者建议直连，后者策略由客户端配置指定。AI 规则与 Google、X、Meta、Microsoft 等大类即使存在域名重叠也无需从大类中排除，按上述顺序即可优先命中 AI 规则。X 分类包含 Grok，Gemini 也会被 Google 分类覆盖。Meta 覆盖 Instagram，Microsoft 覆盖 OneDrive。`Game` 覆盖 Blizzard、EA、Epic、UBI 和 Xbox；Steam 与 Nintendo 保留独立规则并放在 `Game` 前。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
+AI 分类分为 `AI-CN` 和 `AI`：前者建议直连，后者策略由客户端配置指定。AI 规则与 Google、X、Meta、Microsoft 等大类即使存在域名重叠也无需从大类中排除，按上述顺序即可优先命中 AI 规则。X 分类包含 Grok，Gemini 也会被 Google 分类覆盖。Meta 覆盖 Instagram，Microsoft 覆盖 OneDrive 且包含 GitHub 相关域名，所以 `GitHub` 必须放在 `Microsoft` 前面，否则 GitHub 流量会被 Microsoft 规则先命中；同理 `YouTube` 放在 `Google` 前面。`Game` 覆盖 Blizzard、EA、Epic、UBI 和 Xbox；Steam 与 Nintendo 保留独立规则并放在 `Game` 前。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
 
 兜底规则会接住未命中以上规则的流量；若希望这些流量走代理，可在客户端配置末尾设置代理兜底规则。无需额外维护全球规则集。
 
