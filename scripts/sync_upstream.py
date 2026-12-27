@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Download and normalize selected MetaCubeX GeoSite lists."""
+"""Download selected MetaCubeX lists without blocking unrelated categories."""
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from urllib.error import URLError
@@ -22,6 +23,7 @@ from common import (
 
 UPSTREAM_ROOT = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta"
 MAX_RULE_COUNT_DROP = 0.30
+FAILURE_FILE = ROOT / ".upstream-sync-failures.json"
 
 
 def normalize_list(text: str, source: str, kind: str = "domain") -> str:
@@ -58,7 +60,8 @@ def normalize_list(text: str, source: str, kind: str = "domain") -> str:
 
 
 def sync() -> int:
-    pending: list[tuple[Path, str]] = []
+    pending: list[tuple[Path, str, str]] = []
+    failures: list[dict[str, str]] = []
     sources = [
         (name, f"geo/geosite/{geosite}.list", f"{geosite}.list", "domain")
         for name, geosite in UPSTREAM_CATEGORIES
@@ -69,36 +72,54 @@ def sync() -> int:
         (source_name, upstream_path, source_name, kind)
         for source_name, upstream_path, kind in UPSTREAM_SOURCE_ONLY
     ]
+
     for name, upstream_path, source_name, kind in sources:
-        url = f"{UPSTREAM_ROOT}/{upstream_path}"
-        request = Request(url, headers={"User-Agent": "fisholv-rules-sync/1.0"})
+        path = ROOT / "source" / "upstream" / source_name
         try:
+            url = f"{UPSTREAM_ROOT}/{upstream_path}"
+            request = Request(url, headers={"User-Agent": "fisholv-rules-sync/1.0"})
             with urlopen(request, timeout=30) as response:
                 text = response.read().decode("utf-8")
-        except (URLError, TimeoutError, UnicodeDecodeError) as exc:
-            raise RuleError(f"failed to fetch {name} ({upstream_path}): {exc}") from exc
-        path = ROOT / "source" / "upstream" / source_name
-        normalized = normalize_list(text, upstream_path, kind)
-        new_count = sum(not is_comment_or_blank(line) for line in normalized.splitlines())
-        if path.is_file():
-            previous_count = sum(
-                not is_comment_or_blank(line)
-                for line in path.read_text(encoding="utf-8").splitlines()
-            )
-            if previous_count and new_count < previous_count * (1 - MAX_RULE_COUNT_DROP):
-                drop = 1 - new_count / previous_count
-                raise RuleError(
-                    f"{name} ({upstream_path}): rule count dropped from {previous_count} "
-                    f"to {new_count} ({drop:.1%}); exceeds {MAX_RULE_COUNT_DROP:.0%} safety limit. "
-                    "Snapshot was not updated; inspect upstream before accepting this change."
+            normalized = normalize_list(text, upstream_path, kind)
+            new_count = sum(not is_comment_or_blank(line) for line in normalized.splitlines())
+            if path.is_file():
+                previous_count = sum(
+                    not is_comment_or_blank(line)
+                    for line in path.read_text(encoding="utf-8").splitlines()
                 )
-        pending.append((path, normalized))
+                if previous_count and new_count < previous_count * (1 - MAX_RULE_COUNT_DROP):
+                    drop = 1 - new_count / previous_count
+                    raise RuleError(
+                        f"rule count dropped from {previous_count} to {new_count} "
+                        f"({drop:.1%}); exceeds {MAX_RULE_COUNT_DROP:.0%} safety limit"
+                    )
+            pending.append((path, normalized, name))
+        except (URLError, TimeoutError, UnicodeDecodeError, OSError, RuleError) as exc:
+            failure = {
+                "name": name,
+                "upstream": upstream_path,
+                "error": str(exc),
+            }
+            failures.append(failure)
+            print(
+                f"warning: skipped {name} ({upstream_path}); previous snapshot preserved: {exc}",
+                file=sys.stderr,
+            )
 
-    # Do not partially replace snapshots if any upstream fetch or parse failed.
-    for path, content in pending:
+    # Successful categories are committed even if another category failed.
+    for path, content, name in pending:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
-        print(f"synced {path.relative_to(ROOT)}")
+        print(f"synced {path.relative_to(ROOT)} ({name})")
+
+    if failures:
+        FAILURE_FILE.write_text(
+            json.dumps(failures, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"{len(failures)} upstream category/categories skipped")
+        return 1
+    FAILURE_FILE.unlink(missing_ok=True)
     return 0
 
 
