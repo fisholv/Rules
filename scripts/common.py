@@ -137,11 +137,11 @@ class Rule:
             return f"{self.type},{self.value},{self.extra}"
         return f"{self.type},{self.value}"
 
-    def qx_line(self) -> str:
+    def qx_line(self, policy: str) -> str:
         qx_type = QX_TYPE_MAP[self.type]
         if self.extra:
-            return f"{qx_type},{self.value},{self.extra}"
-        return f"{qx_type},{self.value}"
+            return f"{qx_type},{self.value},{self.extra},{policy}"
+        return f"{qx_type},{self.value},{policy}"
 
 
 class RuleError(ValueError):
