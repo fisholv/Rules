@@ -43,6 +43,21 @@ UPSTREAM_CATEGORIES = (
     ("Meta", "meta"),
 )
 
+UPSTREAM_EXTRAS = (
+    ("ChinaFull", "geo/geosite/cn.list", "cn-full.list", "domain", "direct"),
+    ("ChinaLite", "geo-lite/geosite/cn.list", "cn-lite.list", "domain", "direct"),
+    ("ChinaIPFull", "geo/geoip/cn.list", "cn-ip-full.list", "ip", "direct"),
+    ("ChinaIPLite", "geo-lite/geoip/cn.list", "cn-ip-lite.list", "ip", "direct"),
+    (
+        "OverseasFull",
+        "geo/geosite/geolocation-!cn.list",
+        "overseas-full.list",
+        "domain",
+        "Proxy",
+    ),
+    ("OverseasLite", "geo-lite/geosite/proxy.list", "overseas-lite.list", "domain", "Proxy"),
+)
+
 CATEGORIES = (
     {
         "name": "VoWiFi",
@@ -63,6 +78,17 @@ CATEGORIES = (
             "qx_notes": (f"Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/{geosite}.list",),
         }
         for name, geosite in UPSTREAM_CATEGORIES
+    ),
+    *(
+        {
+            "name": name,
+            "source": ROOT / "source" / "upstream" / source_name,
+            "policy": policy,
+            "quantumultx": ROOT / "QuantumultX" / "Rules" / f"{name}.list",
+            "fallback": True,
+            "qx_notes": (f"Upstream: MetaCubeX/meta-rules-dat {upstream_path}",),
+        }
+        for name, upstream_path, source_name, _kind, policy in UPSTREAM_EXTRAS
     ),
 )
 

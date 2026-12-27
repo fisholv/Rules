@@ -10,19 +10,21 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import ROOT, RuleError, UPSTREAM_CATEGORIES, parse_source_line
+from common import ROOT, RuleError, UPSTREAM_CATEGORIES, UPSTREAM_EXTRAS, parse_source_line
 
 UPSTREAM_ROOT = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite"
 
 
-def normalize_list(text: str, source: str) -> str:
+def normalize_list(text: str, source: str, kind: str = "domain") -> str:
     output: list[str] = []
     seen: set[str] = set()
     for lineno, raw in enumerate(text.splitlines(), start=1):
         line = raw.strip()
         if not line or line.startswith(("#", ";")):
             continue
-        if line.startswith("+."):
+        if kind == "ip":
+            rule = f"{'IP-CIDR6' if ':' in line else 'IP-CIDR'},{line}"
+        elif line.startswith("+."):
             rule = f"DOMAIN-SUFFIX,{line[2:]}"
         elif line.startswith("regexp:"):
             raise RuleError(f"{source}:{lineno}: regexp entries need manual review")
@@ -46,16 +48,23 @@ def normalize_list(text: str, source: str) -> str:
 
 def sync() -> int:
     pending: list[tuple[Path, str]] = []
-    for name, geosite in UPSTREAM_CATEGORIES:
-        url = f"{UPSTREAM_ROOT}/{geosite}.list"
+    sources = [
+        (name, f"geo/geosite/{geosite}.list", f"{geosite}.list", "domain")
+        for name, geosite in UPSTREAM_CATEGORIES
+    ] + [
+        (name, upstream_path, source_name, kind)
+        for name, upstream_path, source_name, kind, _policy in UPSTREAM_EXTRAS
+    ]
+    for name, upstream_path, source_name, kind in sources:
+        url = f"https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/{upstream_path}"
         request = Request(url, headers={"User-Agent": "fisholv-rules-sync/1.0"})
         try:
             with urlopen(request, timeout=30) as response:
                 text = response.read().decode("utf-8")
         except (URLError, TimeoutError, UnicodeDecodeError) as exc:
-            raise RuleError(f"failed to fetch {name} ({geosite}): {exc}") from exc
-        path = ROOT / "source" / "upstream" / f"{geosite}.list"
-        pending.append((path, normalize_list(text, geosite)))
+            raise RuleError(f"failed to fetch {name} ({upstream_path}): {exc}") from exc
+        path = ROOT / "source" / "upstream" / source_name
+        pending.append((path, normalize_list(text, upstream_path, kind)))
 
     # Do not partially replace snapshots if any upstream fetch or parse failed.
     for path, content in pending:
