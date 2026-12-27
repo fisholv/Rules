@@ -14,7 +14,7 @@
 - [规则集](#规则集)
 - [怎么选](#怎么选)
 - [推荐加载顺序](#推荐加载顺序)
-- [配置示例](#配置示例)
+- [客户端使用方式](#客户端使用方式)
 - [免责声明](#免责声明)
 - [自动更新与本地构建](#自动更新与本地构建)
 
@@ -79,15 +79,15 @@
 
 1. `VoWiFi`
 2. `AI-CN`（直连）
-3. `AI`（按 QX 策略设置）
+3. `AI`（按客户端策略设置）
 4. `Bilibili`、`Bahamut`、`Steam`、`Nintendo`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
 5. `Game`、`Apple`、`Microsoft`、`Meta`、`Google`
 6. `ChinaDomain`、`ChinaIP`
-7. 最后由 `[filter_local]` 中的 `FINAL,Proxy` 处理未命中流量
+7. 最后由客户端配置中的兜底规则处理未命中流量
 
 AI 分类分为 `AI-CN` 和 `AI`：前者建议直连，后者策略由客户端配置指定。AI 规则与 Google、X、Meta、Microsoft 等大类即使存在域名重叠也无需从大类中排除，按上述顺序即可优先命中 AI 规则。X 分类包含 Grok，Gemini 也会被 Google 分类覆盖。Meta 覆盖 Instagram，Microsoft 覆盖 OneDrive。`Game` 覆盖 Blizzard、EA、Epic、UBI 和 Xbox；Steam 与 Nintendo 保留独立规则并放在 `Game` 前。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
 
-兜底规则会接住未命中以上规则的流量；若希望这些流量走代理，可在 `[filter_local]` 最后设置 `FINAL,Proxy`。无需额外维护全球规则集。
+兜底规则会接住未命中以上规则的流量；若希望这些流量走代理，可在客户端配置末尾设置代理兜底规则。无需额外维护全球规则集。
 
 ## 客户端使用方式
 
@@ -113,7 +113,7 @@ GitHub Actions 每日 UTC 22:30（北京时间次日 06:30）同步 MetaCubeX `m
 
 每个上游规则集独立下载、解析和校验。若某个规则集抓取失败、返回空内容、格式无法识别，或规则数比上次快照骤降超过 30%，本次会跳过该规则集并保留上次有效的上游快照和 QX 文件；其他正常规则集仍会继续更新并提交。跳过的规则集及原因会列在 Actions 运行摘要中，工作流会以失败状态结束，便于 GitHub 发送异常通知。
 
-本地完整同步、构建和校验：
+本地同步、构建和校验：
 
 ```bash
 python3 scripts/sync_upstream.py
