@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate generated Quantumult X lists and source constraints."""
+"""Validate generated client lists and source constraints."""
 
 from __future__ import annotations
 
