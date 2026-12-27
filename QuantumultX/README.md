@@ -2,11 +2,11 @@
 
 [返回项目总览](../README.md)
 
-本目录提供 Quantumult X 格式的规则文件。规则文件不包含代理策略名，请在 Quantumult X 配置中使用 `force-policy` 指定策略。
+本目录提供 Quantumult X 格式的规则文件。每条规则带有该分类的默认策略，导入时可在「策略偏好」中覆盖；规则行格式符合 QX 远程分流资源要求。
 
 ## 订阅方式
 
-可将下方单条规则链接加入配置的 `[filter_remote]`。策略名由 `force-policy` 设置，例如：
+可在 QX「设置 → 分流 → 资源」中添加规则链接。配置文件写法如下；`tag` 可省略，`force-policy` 可按需要覆盖文件内默认策略：
 
 ```ini
 [filter_remote]
@@ -15,7 +15,7 @@ https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI-CN.lis
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI.list, tag=AI, force-policy=AI, update-interval=86400, opt-parser=false, enabled=true
 ```
 
-请按自己的策略组名称修改 `force-policy`。建议先加载 VoWiFi，再加载 AI-CN、AI；AppleCN 放在 Apple 前。中国规则可按需设为 direct。
+请按自己的策略组名称修改 `force-policy`。在界面导入时，开启「策略偏好」会覆盖规则行中的默认策略。建议先加载 VoWiFi，再加载 AI-CN、AI；AppleCN 放在 Apple 前。中国规则默认使用 direct。
 
 ## 规则列表
 
