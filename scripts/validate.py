@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import (
     CATEGORIES,
+    EXPORTER_OUTPUT_DIRS,
     QX_TYPES,
     ROOT,
     RuleError,
@@ -110,6 +111,24 @@ def validate() -> int:
             raise RuleError(
                 f"{qx_path.relative_to(ROOT)} is stale; run python scripts/build.py"
             )
+
+        source_lines = [rule.source_line() for rule in expected]
+        for exporter_name in ("shadowrocket", "clash"):
+            export_path = EXPORTER_OUTPUT_DIRS[exporter_name] / f"{category['name']}.list"
+            if not export_path.is_file():
+                raise RuleError(f"missing generated file: {export_path}")
+            exported = [
+                line.strip()
+                for line in export_path.read_text(encoding="utf-8").splitlines()
+                if not is_comment_or_blank(line)
+            ]
+            if source_lines != exported:
+                raise RuleError(
+                    f"{export_path.relative_to(ROOT)} is stale or contains unsupported fields; "
+                    "run python scripts/build.py"
+                )
+            print(f"ok {export_path.relative_to(ROOT)}: {len(exported)} rules")
+
         counts = Counter(rule_type for rule_type, _, _ in generated)
         print(
             f"ok {qx_path.relative_to(ROOT)}: {len(generated)} rules "
