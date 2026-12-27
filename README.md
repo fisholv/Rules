@@ -5,7 +5,7 @@
 **为 Quantumult X 整理的分流规则：手动维护 VoWiFi，其余分类由 MetaCubeX 上游数据自动生成。**
 
 [![Build and validate rules](https://github.com/fisholv/Rules/actions/workflows/build.yml/badge.svg)](https://github.com/fisholv/Rules/actions/workflows/build.yml)
-[查看规则文件](https://github.com/fisholv/Rules/tree/main/QuantumultX/Rules) · [查看构建流程](https://github.com/fisholv/Rules/actions)
+
 
 </div>
 
