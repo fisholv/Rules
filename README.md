@@ -39,15 +39,31 @@
 | `Cloudflare` | `cloudflare` | Cloudflare 服务。 |
 | `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 |
 | `Instagram` | `instagram` | Instagram。Facebook 已由现有 `Meta` 分类覆盖。 |
-| `Netflix`、`HBO`、`PrimeVideo` | 同名上游分类 | 流媒体服务。 |
-| `OneDrive`、`Oracle`、`Reddit` | 同名上游分类 | OneDrive、Oracle、Reddit。 |
+| `Netflix` | `netflix` | Netflix。 |
+| `HBO` | `hbo` | HBO。 |
+| `PrimeVideo` | `primevideo` | Prime Video。 |
+| `OneDrive` | `onedrive` | OneDrive。 |
+| `Oracle` | `oracle` | Oracle 服务。 |
+| `Reddit` | `reddit` | Reddit。 |
 | `WeChat` | `tencent` 中微信相关域名 | 从腾讯清单筛出 WeChat / Weixin 域名，不包含所有腾讯服务。 |
 | `Porn` | `category-porn` | 上游范围明显大于 Repcz 的小型清单。 |
-| `Bahamut`、`Blizzard`、`EA`、`Epic` | `bahamut`、`blizzard`、`ea`、`epicgames` | 直接使用上游游戏分类。 |
-| `Game`、`Nintendo`、`UBI`、`Xbox` | `category-games`、`nintendo`、`ubisoft`、`xbox` | 直接使用上游游戏分类。 |
-| `Bilibili` · `Steam` · `PayPal` | 同名上游分类 | 哔哩哔哩、Steam、PayPal。 |
-| `YouTube` · `Spotify` · `GitHub` | 同名上游分类 | YouTube、Spotify、GitHub。 |
-| `Disney` · `TikTok` · `Telegram` | 同名上游分类 | Disney、TikTok、Telegram。 |
+| `Bahamut` | `bahamut` | 游戏服务分类。 |
+| `Blizzard` | `blizzard` | 游戏服务分类。 |
+| `EA` | `ea` | 游戏服务分类。 |
+| `Epic` | `epicgames` | 游戏服务分类。 |
+| `Game` | `category-games` | 上游游戏分类。 |
+| `Nintendo` | `nintendo` | Nintendo 游戏服务。 |
+| `UBI` | `ubisoft` | Ubisoft 游戏服务。 |
+| `Xbox` | `xbox` | Xbox 游戏服务。 |
+| `Bilibili` | `bilibili` | 哔哩哔哩。 |
+| `Steam` | `steam` | Steam。 |
+| `PayPal` | `paypal` | PayPal。 |
+| `YouTube` | `youtube` | YouTube。 |
+| `Spotify` | `spotify` | Spotify。 |
+| `GitHub` | `github` | GitHub。 |
+| `Disney` | `disney` | Disney。 |
+| `TikTok` | `tiktok` | TikTok。 |
+| `Telegram` | `telegram` | Telegram。 |
 
 ### 中国规则
 
