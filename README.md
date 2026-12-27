@@ -30,25 +30,19 @@
 | `AI-CN` | `category-ai-cn` | 中国 AI 服务，建议设置为直连。 |
 | `Apple` | `apple` | Apple 服务基础分类。 |
 | `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 |
-| `AppleMedia` | `apple-music`、`apple-podcasts`、`apple-tvplus` | Apple 媒体服务合并分类。 |
-| `AppleServers` | `apple-pki` | Apple 证书与验证服务器。APNs 相关域名已由 Apple 分类覆盖。 |
 | `Bahamut` | `bahamut` | 游戏服务分类；上游 `Game` 未覆盖，单独保留。 |
 | `Bilibili` | `bilibili` | 哔哩哔哩。 |
 | `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 |
-| `Cloudflare` | `cloudflare` | Cloudflare 服务。 |
 | `Disney` | `disney` | Disney。 |
 | `Game` | `category-games` | 上游游戏分类。 |
 | `GitHub` | `github` | GitHub。 |
 | `Google` | `google` | Google 服务，包含 Gemini。 |
 | `HBO` | `hbo` | HBO。 |
-| `Instagram` | `instagram` | Instagram。Facebook 已由现有 `Meta` 分类覆盖。 |
-| `Meta` | `meta` | Meta 服务，包含 Muse 相关域名。 |
-| `Microsoft` | `microsoft` | Microsoft 服务。 |
+| `Meta` | `meta` | Meta 服务，覆盖 Instagram、Facebook 和 Muse 相关域名。 |
+| `Microsoft` | `microsoft` | Microsoft 服务，覆盖 OneDrive。 |
 | `Netflix` | `netflix` | Netflix。 |
 | `Nintendo` | `nintendo` | Nintendo 游戏服务。 |
 | `OKX` | `okx` | 欧易交易平台及相关服务。 |
-| `OneDrive` | `onedrive` | OneDrive。 |
-| `Oracle` | `oracle` | Oracle 服务。 |
 | `PayPal` | `paypal` | PayPal。 |
 | `Porn` | `category-porn` | 上游范围明显大于 Repcz 的小型清单。 |
 | `PrimeVideo` | `primevideo` | Prime Video。 |
@@ -57,7 +51,6 @@
 | `Steam` | `steam` | Steam。 |
 | `Telegram` | `telegram` | Telegram。 |
 | `TikTok` | `tiktok` | TikTok。 |
-| `WeChat` | `tencent` 中微信相关域名 | 从腾讯清单筛出 WeChat / Weixin 域名，不包含所有腾讯服务。 |
 | `X` | `x` | X 服务，包含 Grok 相关域名。 |
 | `YouTube` | `youtube` | YouTube。 |
 
@@ -91,7 +84,7 @@ Quantumult X 按规则顺序匹配。VoWiFi、中国 AI、其他 AI 依次放在
 6. `ChinaDomain`、`ChinaIP`
 7. 最后由 `[filter_local]` 中的 `FINAL,Proxy` 处理未命中流量
 
-AI 分类分为 `AI-CN` 和 `AI`：前者建议直连，后者策略由 QX 配置指定。请按 `VoWiFi`、`AI-CN`、`AI` 的顺序加载。AI 规则与 Google、X、Meta、Microsoft 等大类即使存在域名重叠也无需从大类中排除，AI 规则排在前面即可优先命中。X 分类包含 Grok，Gemini 也会被 Google 分类覆盖；这些重叠不影响 AI 规则优先匹配。Muse 和 Facebook 仍归入 Meta。 `Game` 覆盖 Blizzard、EA、Epic、UBI 和 Xbox 分类，因此这些规则不单独生成；Steam 与 Nintendo 保留独立规则并应放在 `Game` 前。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
+AI 分类分为 `AI-CN` 和 `AI`：前者建议直连，后者策略由 QX 配置指定。请按 `VoWiFi`、`AI-CN`、`AI` 的顺序加载。AI 规则与 Google、X、Meta、Microsoft 等大类即使存在域名重叠也无需从大类中排除，AI 规则排在前面即可优先命中。X 分类包含 Grok，Gemini 也会被 Google 分类覆盖；这些重叠不影响 AI 规则优先匹配。Meta 分类覆盖 Instagram、Facebook 和 Muse，Microsoft 分类覆盖 OneDrive。AppleMedia 与 AppleServers 都被 Apple 规则覆盖，因此仓库只保留 Apple 和 AppleCN。Cloudflare、Oracle、WeChat 不再单独维护。 `Game` 覆盖 Blizzard、EA、Epic、UBI 和 Xbox 分类，因此这些规则不单独生成；Steam 与 Nintendo 保留独立规则并应放在 `Game` 前。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
 
 兜底规则会接住未命中以上规则的流量；若希望这些流量走代理，可在 `[filter_local]` 最后设置 `FINAL,Proxy`。无需额外维护全球规则集。
 
