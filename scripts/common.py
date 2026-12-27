@@ -211,15 +211,13 @@ def dedupe_rules(rules: list[Rule]) -> list[Rule]:
         seen.add(key)
         unique.append(rule)
 
-    suffixes = [r.value for r in unique if r.type == "DOMAIN-SUFFIX"]
+    suffixes = {r.value for r in unique if r.type == "DOMAIN-SUFFIX"}
     kept: list[Rule] = []
     for rule in unique:
         if rule.type in {"DOMAIN", "DOMAIN-SUFFIX"}:
-            covered = any(
-                suffix_covers(suffix, rule.value)
-                for suffix in suffixes
-                if not (rule.type == "DOMAIN-SUFFIX" and suffix == rule.value)
-            )
+            labels = rule.value.split(".")
+            first_parent = 1 if rule.type == "DOMAIN-SUFFIX" else 0
+            covered = any(".".join(labels[start:]) in suffixes for start in range(first_parent, len(labels) - 1))
             if covered:
                 continue
         kept.append(rule)
