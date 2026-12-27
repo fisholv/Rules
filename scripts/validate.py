@@ -23,10 +23,10 @@ from common import (
 QX_LINE_RE_TYPES = set(QX_TYPES)
 
 
-def parse_qx_rules(path: Path) -> list[tuple[str, str, str]]:
+def parse_qx_rules(path: Path) -> list[tuple[str, str, str, str]]:
     if not path.is_file():
         raise RuleError(f"missing generated file: {path}")
-    rules: list[tuple[str, str, str]] = []
+    rules: list[tuple[str, str, str, str]] = []
     seen: set[tuple[str, str]] = set()
     total_header = None
     name_header = None
@@ -43,14 +43,16 @@ def parse_qx_rules(path: Path) -> list[tuple[str, str, str]]:
                     raise RuleError(f"{path}:{lineno}: invalid TOTAL header") from exc
             continue
         parts = [p.strip() for p in line.split(",")]
-        if len(parts) not in {2, 3}:
-            raise RuleError(f"{path}:{lineno}: expected rule without policy name, got {line!r}")
-        rule_type, value = parts[0], parts[1]
-        extra = parts[2] if len(parts) == 3 else ""
+        if len(parts) not in {3, 4}:
+            raise RuleError(f"{path}:{lineno}: expected rule with a policy field, got {line!r}")
+        rule_type, value, policy = parts[0], parts[1], parts[2]
+        extra = parts[3] if len(parts) == 4 else ""
         if rule_type not in QX_LINE_RE_TYPES:
             raise RuleError(f"{path}:{lineno}: unsupported QX type {rule_type!r}")
         if not value:
             raise RuleError(f"{path}:{lineno}: empty match value")
+        if not policy:
+            raise RuleError(f"{path}:{lineno}: empty policy field")
         if extra and extra != "no-resolve":
             raise RuleError(f"{path}:{lineno}: unexpected extra field {extra!r}")
         if extra and rule_type not in {"IP-CIDR", "IP6-CIDR"}:
@@ -59,7 +61,7 @@ def parse_qx_rules(path: Path) -> list[tuple[str, str, str]]:
         if key in seen:
             raise RuleError(f"{path}:{lineno}: duplicate rule {rule_type},{value}")
         seen.add(key)
-        rules.append((rule_type, value, extra))
+        rules.append((rule_type, value, policy, extra))
 
     if name_header is None:
         raise RuleError(f"{path}: missing '# NAME:' header")
@@ -93,14 +95,14 @@ def validate() -> int:
         if category.get("forbid_mcc460"):
             offenders = [
                 f"{rule_type},{value}"
-                for rule_type, value, _extra in generated
+                for rule_type, value, _policy, _extra in generated
                 if "mcc460" in value.lower()
             ]
             if offenders:
                 raise RuleError(
                     f"{qx_path.relative_to(ROOT)}: mcc460 entries found: {offenders}"
                 )
-        expected_lines = [rule.qx_line() for rule in expected]
+        expected_lines = [rule.qx_line(category["policy"]) for rule in expected]
         actual_lines = []
         for raw in qx_path.read_text(encoding="utf-8").splitlines():
             line = raw.strip()
@@ -129,7 +131,7 @@ def validate() -> int:
                 )
             print(f"ok {export_path.relative_to(ROOT)}: {len(exported)} rules")
 
-        counts = Counter(rule_type for rule_type, _, _ in generated)
+        counts = Counter(rule_type for rule_type, _, _, _ in generated)
         print(
             f"ok {qx_path.relative_to(ROOT)}: {len(generated)} rules "
             f"(HOST={counts.get('HOST', 0)}, "
