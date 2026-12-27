@@ -26,6 +26,8 @@
 | 规则 | 上游分类 | 用途 |
 |:--|:--|:--|
 | `VoWiFi` | 手动维护 | Ultra Mobile / T-Mobile 的 ePDG 域名；排除 MCC 460，避免匹配中国大陆运营商。 |
+| `AI` | `category-ai-!cn` | 非中国 AI 服务及相关工具，策略由 QX 配置指定。 |
+| `AI-CN` | `category-ai-cn` | 中国 AI 服务，建议设置为直连。 |
 | `Apple` | `apple` | Apple 服务基础分类。 |
 | `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 |
 | `AppleMedia` | `apple-music`、`apple-podcasts`、`apple-tvplus` | Apple 媒体服务合并分类。 |
@@ -33,13 +35,11 @@
 | `Bahamut` | `bahamut` | 游戏服务分类；上游 `Game` 未覆盖，单独保留。 |
 | `Bilibili` | `bilibili` | 哔哩哔哩。 |
 | `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 |
-| `Claude` | `anthropic` | Claude。 |
 | `Cloudflare` | `cloudflare` | Cloudflare 服务。 |
 | `Disney` | `disney` | Disney。 |
 | `Game` | `category-games` | 上游游戏分类。 |
 | `GitHub` | `github` | GitHub。 |
 | `Google` | `google` | Google 服务，包含 Gemini。 |
-| `GPT` | `openai` | OpenAI / ChatGPT。 |
 | `HBO` | `hbo` | HBO。 |
 | `Instagram` | `instagram` | Instagram。Facebook 已由现有 `Meta` 分类覆盖。 |
 | `Meta` | `meta` | Meta 服务，包含 Muse 相关域名。 |
@@ -81,15 +81,17 @@
 
 ## 推荐加载顺序
 
-Quantumult X 按规则顺序匹配。VoWiFi 和具体服务放前面，较宽的平台规则及兜底规则放后面：
+Quantumult X 按规则顺序匹配。VoWiFi、中国 AI、其他 AI 依次放在前面，确保中国 AI 优先直连，并让 AI 服务优先命中 AI 规则：
 
 1. `VoWiFi`
-2. `GPT`、`Claude`、`Bilibili`、`Bahamut`、`Steam`、`Nintendo`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
-3. `Game`、`Apple`、`Microsoft`、`Meta`、`Google`
-4. `ChinaDomain`、`ChinaIP`
-5. 最后由 `[filter_local]` 中的 `FINAL,Proxy` 处理未命中流量
+2. `AI-CN`（直连）
+3. `AI`（按 QX 策略设置）
+4. `Bilibili`、`Bahamut`、`Steam`、`Nintendo`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
+5. `Game`、`Apple`、`Microsoft`、`Meta`、`Google`
+6. `ChinaDomain`、`ChinaIP`
+7. 最后由 `[filter_local]` 中的 `FINAL,Proxy` 处理未命中流量
 
-分类之间可能存在上游域名重叠，例如 Google 与 YouTube、Microsoft 与 Azure 托管域名；X 分类包含 Grok 和 Twitter。Gemini 归入 Google，Muse 和 Facebook 归入 Meta。 `Game` 覆盖 Blizzard、EA、Epic、UBI 和 Xbox 分类，因此这些规则不单独生成；Steam 与 Nintendo 保留独立规则并应放在 `Game` 前。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
+AI 分类分为 `AI-CN` 和 `AI`：前者建议直连，后者策略由 QX 配置指定。请按 `VoWiFi`、`AI-CN`、`AI` 的顺序加载。AI 规则与 Google、X、Meta、Microsoft 等大类即使存在域名重叠也无需从大类中排除，AI 规则排在前面即可优先命中。X 分类包含 Grok，Gemini 也会被 Google 分类覆盖；这些重叠不影响 AI 规则优先匹配。Muse 和 Facebook 仍归入 Meta。 `Game` 覆盖 Blizzard、EA、Epic、UBI 和 Xbox 分类，因此这些规则不单独生成；Steam 与 Nintendo 保留独立规则并应放在 `Game` 前。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
 
 兜底规则会接住未命中以上规则的流量；若希望这些流量走代理，可在 `[filter_local]` 最后设置 `FINAL,Proxy`。无需额外维护全球规则集。
 
@@ -100,8 +102,8 @@ Quantumult X 按规则顺序匹配。VoWiFi 和具体服务放前面，较宽的
 ```ini
 [filter_remote]
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/VoWiFi.list, tag=VoWiFi, force-policy=VoWiFi, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/GPT.list, tag=GPT, force-policy=GPT, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Claude.list, tag=Claude, force-policy=Claude, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI-CN.list, tag=AI-CN, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI.list, tag=AI, force-policy=AI, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AppleCN.list, tag=AppleCN, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Apple.list, tag=Apple, force-policy=Apple, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaDomain.list, tag=ChinaDomain, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
