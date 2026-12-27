@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Shared parsing, normalization, and category config for rule builds."""
+
+from __future__ import annotations
+
+import ipaddress
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+SOURCE_TYPES = ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6")
+QX_TYPE_MAP = {
+    "DOMAIN": "HOST",
+    "DOMAIN-SUFFIX": "HOST-SUFFIX",
+    "DOMAIN-KEYWORD": "HOST-KEYWORD",
+    "IP-CIDR": "IP-CIDR",
+    "IP-CIDR6": "IP6-CIDR",
+}
+QX_TYPES = tuple(QX_TYPE_MAP.values())
+
+# Future exporters (Shadowrocket, Clash classical/text) register here
+# without changing source/ rule files.
+ENABLED_EXPORTERS = ("quantumultx",)
+
+# Only the VoWiFi category is maintained in this repository.
+CATEGORIES = (
+    {
+        "name": "VoWiFi",
+        "source": ROOT / "source" / "VoWiFi.list",
+        "policy": "VoWiFi",
+        "quantumultx": ROOT / "QuantumultX" / "Rules" / "VoWiFi.list",
+        "forbid_mcc460": True,
+        "forbid_blanket_3gpp": True,
+        "qx_notes": ("Chinese carriers (MCC 460) are excluded.",),
+    },
+)
+
+# No cross-category overlaps when VoWiFi is the only configured category.
+ALLOWED_SUFFIX_OVERLAPS = ()
+
+DOMAIN_RE = re.compile(
+    r"^(?=.{1,253}$)(?!-)[A-Za-z0-9-]{1,63}(?<!-)(\.(?!-)[A-Za-z0-9-]{1,63}(?<!-))*$"
+)
+KEYWORD_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+BLANKET_3GPP = {
+    "pub.3gppnetwork.org",
+    "3gppnetwork.org",
+}
+
+
+@dataclass(frozen=True, order=True)
+class Rule:
+    type: str
+    value: str
+    extra: str = ""
+
+    def source_line(self) -> str:
+        if self.extra:
+            return f"{self.type},{self.value},{self.extra}"
+        return f"{self.type},{self.value}"
+
+    def qx_line(self, policy: str) -> str:
+        qx_type = QX_TYPE_MAP[self.type]
+        if self.extra:
+            return f"{qx_type},{self.value},{policy},{self.extra}"
+        return f"{qx_type},{self.value},{policy}"
+
+
+class RuleError(ValueError):
+    pass
+
+
+def is_comment_or_blank(line: str) -> bool:
+    stripped = line.strip()
+    return not stripped or stripped.startswith("#") or stripped.startswith(";")
+
+
+def parse_source_line(line: str, lineno: int, path: Path) -> Rule | None:
+    stripped = line.strip()
+    if is_comment_or_blank(stripped):
+        return None
+    parts = [p.strip() for p in stripped.split(",")]
+    if len(parts) < 2 or len(parts) > 3:
+        raise RuleError(f"{path}:{lineno}: expected TYPE,VALUE[,no-resolve], got {stripped!r}")
+    rule_type = parts[0].upper()
+    value = parts[1]
+    extra = parts[2].lower() if len(parts) == 3 else ""
+    if rule_type not in SOURCE_TYPES:
+        raise RuleError(f"{path}:{lineno}: unsupported source type {parts[0]!r}")
+    if extra and extra != "no-resolve":
+        raise RuleError(
+            f"{path}:{lineno}: source rules must not include policy names; extra field {parts[2]!r}"
+        )
+    if extra and rule_type not in {"IP-CIDR", "IP-CIDR6"}:
+        raise RuleError(f"{path}:{lineno}: no-resolve is only valid on IP-CIDR rules")
+    return normalize_rule(Rule(rule_type, value, extra), lineno, path)
+
+
+def normalize_rule(rule: Rule, lineno: int, path: Path) -> Rule:
+    rule_type = rule.type
+    value = rule.value.strip()
+    extra = rule.extra
+    if rule_type in {"DOMAIN", "DOMAIN-SUFFIX"}:
+        value = value.rstrip(".").lower()
+        if value.startswith("*."):
+            value = value[2:]
+            rule_type = "DOMAIN-SUFFIX"
+        if not DOMAIN_RE.match(value):
+            raise RuleError(f"{path}:{lineno}: invalid domain {rule.value!r}")
+    elif rule_type == "DOMAIN-KEYWORD":
+        value = value.lower()
+        if not KEYWORD_RE.match(value):
+            raise RuleError(f"{path}:{lineno}: invalid keyword {rule.value!r}")
+    elif rule_type == "IP-CIDR":
+        try:
+            network = ipaddress.IPv4Network(value, strict=False)
+        except ValueError as exc:
+            raise RuleError(f"{path}:{lineno}: invalid IPv4 CIDR {rule.value!r}") from exc
+        value = str(network)
+        extra = extra or "no-resolve"
+    elif rule_type == "IP-CIDR6":
+        try:
+            network = ipaddress.IPv6Network(value, strict=False)
+        except ValueError as exc:
+            raise RuleError(f"{path}:{lineno}: invalid IPv6 CIDR {rule.value!r}") from exc
+        value = str(network)
+        extra = extra or "no-resolve"
+    return Rule(rule_type, value, extra)
+
+
+def load_source(path: Path) -> list[Rule]:
+    if not path.is_file():
+        raise RuleError(f"missing source file: {path}")
+    rules: list[Rule] = []
+    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        parsed = parse_source_line(line, lineno, path)
+        if parsed is not None:
+            rules.append(parsed)
+    return rules
+
+
+def suffix_covers(broader: str, narrower: str) -> bool:
+    return narrower == broader or narrower.endswith("." + broader)
+
+
+def dedupe_rules(rules: list[Rule]) -> list[Rule]:
+    seen: set[tuple[str, str, str]] = set()
+    unique: list[Rule] = []
+    for rule in rules:
+        key = (rule.type, rule.value, rule.extra)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(rule)
+
+    suffixes = [r.value for r in unique if r.type == "DOMAIN-SUFFIX"]
+    kept: list[Rule] = []
+    for rule in unique:
+        if rule.type in {"DOMAIN", "DOMAIN-SUFFIX"}:
+            covered = any(
+                suffix_covers(suffix, rule.value)
+                for suffix in suffixes
+                if not (rule.type == "DOMAIN-SUFFIX" and suffix == rule.value)
+            )
+            if covered:
+                continue
+        kept.append(rule)
+    return kept
+
+
+def assert_category_constraints(category: dict, rules: list[Rule]) -> None:
+    name = category["name"]
+    if category.get("forbid_mcc460"):
+        offenders = [r.source_line() for r in rules if "mcc460" in r.value.lower()]
+        if offenders:
+            raise RuleError(f"{name}: Chinese carrier MCC 460 entries are forbidden: {offenders}")
+    if category.get("forbid_blanket_3gpp"):
+        offenders = [
+            r.source_line()
+            for r in rules
+            if r.type in {"DOMAIN", "DOMAIN-SUFFIX"} and r.value.lower() in BLANKET_3GPP
+        ]
+        if offenders:
+            raise RuleError(
+                f"{name}: blanket 3GPP suffix is forbidden because it matches mcc460: {offenders}"
+            )
+
+
+def compile_category(category: dict) -> list[Rule]:
+    rules = dedupe_rules(load_source(category["source"]))
+    if not rules:
+        raise RuleError(f"{category['name']}: no rules after normalization")
+    assert_category_constraints(category, rules)
+    return rules
