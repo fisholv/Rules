@@ -10,9 +10,10 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import ROOT, RuleError, UPSTREAM_CATEGORIES, UPSTREAM_EXTRAS, parse_source_line
+from common import ROOT, RuleError, UPSTREAM_CATEGORIES, UPSTREAM_EXTRAS, is_comment_or_blank, parse_source_line
 
 UPSTREAM_ROOT = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta"
+MAX_RULE_COUNT_DROP = 0.30
 
 
 def normalize_list(text: str, source: str, kind: str = "domain") -> str:
@@ -64,7 +65,21 @@ def sync() -> int:
         except (URLError, TimeoutError, UnicodeDecodeError) as exc:
             raise RuleError(f"failed to fetch {name} ({upstream_path}): {exc}") from exc
         path = ROOT / "source" / "upstream" / source_name
-        pending.append((path, normalize_list(text, upstream_path, kind)))
+        normalized = normalize_list(text, upstream_path, kind)
+        new_count = sum(not is_comment_or_blank(line) for line in normalized.splitlines())
+        if path.is_file():
+            previous_count = sum(
+                not is_comment_or_blank(line)
+                for line in path.read_text(encoding="utf-8").splitlines()
+            )
+            if previous_count and new_count < previous_count * (1 - MAX_RULE_COUNT_DROP):
+                drop = 1 - new_count / previous_count
+                raise RuleError(
+                    f"{name} ({upstream_path}): rule count dropped from {previous_count} "
+                    f"to {new_count} ({drop:.1%}); exceeds {MAX_RULE_COUNT_DROP:.0%} safety limit. "
+                    "Snapshot was not updated; inspect upstream before accepting this change."
+                )
+        pending.append((path, normalized))
 
     # Do not partially replace snapshots if any upstream fetch or parse failed.
     for path, content in pending:

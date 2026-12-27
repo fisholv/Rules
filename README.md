@@ -81,10 +81,10 @@ Quantumult X 按规则顺序匹配。VoWiFi 和具体服务放前面，较宽的
 
 ```ini
 [filter_remote]
-https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/VoWiFi.list, tag=VoWiFi, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/GPT.list, tag=GPT, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Claude.list, tag=Claude, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaCombinedLite.list, tag=ChinaCombinedLite, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/VoWiFi.list, tag=VoWiFi, force-policy=VoWiFi, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/GPT.list, tag=GPT, force-policy=GPT, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Claude.list, tag=Claude, force-policy=Claude, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaCombinedLite.list, tag=ChinaCombinedLite, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 ```
 
 在 `[filter_local]` 最后添加兜底规则：
@@ -94,7 +94,7 @@ https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaComb
 FINAL,Proxy
 ```
 
-在 `[policy]` 中配置与规则文件相同的策略名，例如 `VoWiFi`、`direct` 和 `Proxy`。`direct`、`Proxy` 需要与你自己的策略组名称一致。
+规则文件不写死策略名；请在每条远程资源 URL 上用 `force-policy` 指定策略，并确保策略名与你的 `[policy]` 配置一致。
 
 ## 免责声明
 
@@ -108,7 +108,7 @@ FINAL,Proxy
 
 GitHub Actions 每日 UTC 22:30（北京时间次日 06:30）同步 MetaCubeX `meta` / `geo-lite` 数据并生成规则；推送、PR 和手动触发时也会构建和校验。定时或手动运行发现上游快照及规则有变化时，会自动提交更新。
 
-如果上游下载或解析失败，脚本会中止同步，避免只更新一部分快照；遇到未识别的条目格式时会报错，不会静默丢弃。
+如果上游下载或解析失败、返回空规则，或任一清单的规则数比上次快照骤降超过 30%，脚本会报错并在写入任何快照前中止。遇到未识别的条目格式时也会报错，不会静默丢弃或提交空文件、残缺快照。
 
 本地完整同步、构建和校验：
 
@@ -118,6 +118,6 @@ python3 scripts/build.py
 python3 scripts/validate.py
 ```
 
-校验会检查规则格式、策略名、重复项、IPv4 / IPv6 CIDR、VoWiFi 的 MCC 460 排除条件，并报告服务分类之间的域名重叠。
+校验会检查无策略名的 QX 规则格式、重复项、IPv4 / IPv6 CIDR、VoWiFi 的 MCC 460 排除条件，并报告服务分类之间的域名重叠。
 
 上游项目：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)。

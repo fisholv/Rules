@@ -39,7 +39,7 @@ def render_quantumultx(category: dict, rules: list[Rule]) -> str:
     for note in category.get("qx_notes", ()):
         lines.append(f"# {note}")
     policy = category["policy"]
-    lines.extend(rule.qx_line(policy) for rule in rules)
+    lines.extend(rule.qx_line() for rule in rules)
     return "\n".join(lines) + "\n"
 
 
