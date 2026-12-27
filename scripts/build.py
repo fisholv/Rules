@@ -64,19 +64,20 @@ def build() -> int:
         category.get("quantumultx") for category in CATEGORIES if category.get("quantumultx") is not None
     }
     output_dir = ROOT / "QuantumultX" / "Rules"
-    # Remove the retired global rule sets and source snapshots.
+    # Remove retired rule sets and source snapshots.
     retired_paths = [
         output_dir / f"{name}.list"
         for name in (
             "GlobalDomainFull", "GlobalDomainLite", "GlobalIPFull", "GlobalFull",
             "ChinaFull", "ChinaLite", "ChinaIPFull", "ChinaIPLite",
-            "ChinaCombinedFull", "ChinaCombinedLite",
+            "ChinaCombinedFull", "ChinaCombinedLite", "Blizzard", "EA", "Epic", "UBI", "Xbox",
         )
     ] + [
         ROOT / "source" / "upstream" / name
         for name in (
             "global-domain-full.list", "global-domain-lite.list", "global-ip-full.list",
             "cn-full.list", "cn-lite.list", "cn-ip-full.list", "cn-ip-lite.list",
+            "blizzard.list", "ea.list", "epicgames.list", "ubisoft.list", "xbox.list",
         )
     ]
     for retired_path in retired_paths:

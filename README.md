@@ -30,15 +30,12 @@
 | `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 |
 | `AppleMedia` | `apple-music`、`apple-podcasts`、`apple-tvplus` | Apple 媒体服务合并分类。 |
 | `AppleServers` | `apple-pki` | Apple 证书与验证服务器。APNs 相关域名已由 Apple 分类覆盖。 |
-| `Bahamut` | `bahamut` | 游戏服务分类。 |
+| `Bahamut` | `bahamut` | 游戏服务分类；上游 `Game` 未覆盖，单独保留。 |
 | `Bilibili` | `bilibili` | 哔哩哔哩。 |
-| `Blizzard` | `blizzard` | 游戏服务分类。 |
 | `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 |
 | `Claude` | `anthropic` | Claude。 |
 | `Cloudflare` | `cloudflare` | Cloudflare 服务。 |
 | `Disney` | `disney` | Disney。 |
-| `EA` | `ea` | 游戏服务分类。 |
-| `Epic` | `epicgames` | 游戏服务分类。 |
 | `Game` | `category-games` | 上游游戏分类。 |
 | `GitHub` | `github` | GitHub。 |
 | `Google` | `google` | Google 服务，包含 Gemini。 |
@@ -60,10 +57,8 @@
 | `Steam` | `steam` | Steam。 |
 | `Telegram` | `telegram` | Telegram。 |
 | `TikTok` | `tiktok` | TikTok。 |
-| `UBI` | `ubisoft` | Ubisoft 游戏服务。 |
 | `WeChat` | `tencent` 中微信相关域名 | 从腾讯清单筛出 WeChat / Weixin 域名，不包含所有腾讯服务。 |
 | `X` | `x` | X 服务，包含 Grok 相关域名。 |
-| `Xbox` | `xbox` | Xbox 游戏服务。 |
 | `YouTube` | `youtube` | YouTube。 |
 
 ### 中国规则
@@ -89,12 +84,12 @@
 Quantumult X 按规则顺序匹配。VoWiFi 和具体服务放前面，较宽的平台规则及兜底规则放后面：
 
 1. `VoWiFi`
-2. `GPT`、`Claude`、`Bilibili`、`Steam`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
-3. `Apple`、`Microsoft`、`Meta`、`Google`
+2. `GPT`、`Claude`、`Bilibili`、`Bahamut`、`Steam`、`Nintendo`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
+3. `Game`、`Apple`、`Microsoft`、`Meta`、`Google`
 4. `ChinaDomain`、`ChinaIP`
 5. 最后由 `[filter_local]` 中的 `FINAL,Proxy` 处理未命中流量
 
-分类之间可能存在上游域名重叠，例如 Google 与 YouTube、Microsoft 与 Azure 托管域名；X 分类包含 Grok 和 Twitter。Gemini 归入 Google，Muse 和 Facebook 归入 Meta。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
+分类之间可能存在上游域名重叠，例如 Google 与 YouTube、Microsoft 与 Azure 托管域名；X 分类包含 Grok 和 Twitter。Gemini 归入 Google，Muse 和 Facebook 归入 Meta。 `Game` 覆盖 Blizzard、EA、Epic、UBI 和 Xbox 分类，因此这些规则不单独生成；Steam 与 Nintendo 保留独立规则并应放在 `Game` 前。`AppleCN` 应放在 `Apple` 前面，让中国 Apple 域名先匹配。
 
 兜底规则会接住未命中以上规则的流量；若希望这些流量走代理，可在 `[filter_local]` 最后设置 `FINAL,Proxy`。无需额外维护全球规则集。
 
@@ -148,3 +143,5 @@ python3 scripts/validate.py
 校验会检查无策略名的 QX 规则格式、重复项、IPv4 / IPv6 CIDR、VoWiFi 的 MCC 460 排除条件，并报告服务分类之间的域名重叠。
 
 上游项目：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)。
+
+本仓库在规则分类清单与整理思路上，部分参考了 [Repcz/Tool](https://github.com/Repcz/Tool/tree/X)；具体规则由本仓库基于 MetaCubeX 上游数据生成和维护。

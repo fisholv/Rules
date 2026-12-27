@@ -51,13 +51,8 @@ UPSTREAM_CATEGORIES = (
     ("PrimeVideo", "primevideo"),
     ("Reddit", "reddit"),
     ("Bahamut", "bahamut"),
-    ("Blizzard", "blizzard"),
-    ("EA", "ea"),
-    ("Epic", "epicgames"),
     ("Game", "category-games"),
     ("Nintendo", "nintendo"),
-    ("UBI", "ubisoft"),
-    ("Xbox", "xbox"),
 )
 
 UPSTREAM_EXTRAS = (
