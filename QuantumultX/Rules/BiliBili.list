@@ -1,0 +1,62 @@
+# NAME: BiliBili
+# REPO: https://github.com/fisholv/Rules
+# HOST: 1
+# HOST-SUFFIX: 52
+# HOST-KEYWORD: 0
+# IP-CIDR: 0
+# IP6-CIDR: 0
+# TOTAL: 53
+# Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/bilibili.list
+HOST-SUFFIX,acg.tv,BiliBili
+HOST-SUFFIX,acgvideo.com,BiliBili
+HOST-SUFFIX,animetamashi.cn,BiliBili
+HOST-SUFFIX,animetamashi.com,BiliBili
+HOST-SUFFIX,anitama.cn,BiliBili
+HOST-SUFFIX,anitama.net,BiliBili
+HOST-SUFFIX,b23.tv,BiliBili
+HOST-SUFFIX,bigfun.cn,BiliBili
+HOST-SUFFIX,bigfunapp.cn,BiliBili
+HOST-SUFFIX,bili22.cn,BiliBili
+HOST-SUFFIX,bili2233.cn,BiliBili
+HOST-SUFFIX,bili23.cn,BiliBili
+HOST-SUFFIX,bili33.cn,BiliBili
+HOST-SUFFIX,biliapi.com,BiliBili
+HOST-SUFFIX,biliapi.net,BiliBili
+HOST-SUFFIX,bilibili.cc,BiliBili
+HOST-SUFFIX,bilibili.cn,BiliBili
+HOST-SUFFIX,bilibili.com,BiliBili
+HOST-SUFFIX,bilibili.net,BiliBili
+HOST-SUFFIX,bilibili.tv,BiliBili
+HOST-SUFFIX,bilibiligame.cn,BiliBili
+HOST-SUFFIX,bilibiligame.co,BiliBili
+HOST-SUFFIX,bilibiligame.net,BiliBili
+HOST-SUFFIX,bilibilipay.cn,BiliBili
+HOST-SUFFIX,bilibilipay.com,BiliBili
+HOST-SUFFIX,bilicdn1.com,BiliBili
+HOST-SUFFIX,bilicdn2.com,BiliBili
+HOST-SUFFIX,bilicdn3.com,BiliBili
+HOST-SUFFIX,bilicdn4.com,BiliBili
+HOST-SUFFIX,bilicdn5.com,BiliBili
+HOST-SUFFIX,bilicomic.com,BiliBili
+HOST-SUFFIX,bilicomics.com,BiliBili
+HOST-SUFFIX,biligame.co,BiliBili
+HOST-SUFFIX,biligame.com,BiliBili
+HOST-SUFFIX,biligame.net,BiliBili
+HOST-SUFFIX,biligo.com,BiliBili
+HOST-SUFFIX,biliimg.com,BiliBili
+HOST-SUFFIX,biliintl.com,BiliBili
+HOST-SUFFIX,bilivideo.cn,BiliBili
+HOST-SUFFIX,bilivideo.com,BiliBili
+HOST-SUFFIX,bilivideo.net,BiliBili
+HOST-SUFFIX,dreamcast.hk,BiliBili
+HOST-SUFFIX,hdslb.com,BiliBili
+HOST-SUFFIX,hdslb.org,BiliBili
+HOST-SUFFIX,huasheng.cn,BiliBili
+HOST-SUFFIX,im9.com,BiliBili
+HOST-SUFFIX,maoer.com,BiliBili
+HOST-SUFFIX,maoercdn.com,BiliBili
+HOST-SUFFIX,mincdn.com,BiliBili
+HOST-SUFFIX,missevan.com,BiliBili
+HOST-SUFFIX,updream.cn,BiliBili
+HOST-SUFFIX,yo9.com,BiliBili
+HOST,upos-hz-mirrorakam.akamaized.net,BiliBili
