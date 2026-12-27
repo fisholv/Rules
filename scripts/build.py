@@ -60,6 +60,17 @@ def build() -> int:
     if unknown:
         raise RuleError(f"unknown exporters: {unknown}")
 
+    expected_outputs = {
+        category.get("quantumultx") for category in CATEGORIES if category.get("quantumultx") is not None
+    }
+    output_dir = ROOT / "QuantumultX" / "Rules"
+    # Retire the former overseas names after the terminology change.
+    for legacy_name in ("OverseasFull.list", "OverseasLite.list"):
+        legacy_path = output_dir / legacy_name
+        if legacy_path.exists() and legacy_path not in expected_outputs:
+            legacy_path.unlink()
+            print(f"removed obsolete {legacy_path.relative_to(ROOT)}")
+
     for category in CATEGORIES:
         rules = compile_category(category)
         for exporter_name in ENABLED_EXPORTERS:

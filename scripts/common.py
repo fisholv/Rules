@@ -49,13 +49,19 @@ UPSTREAM_EXTRAS = (
     ("ChinaIPFull", "geo/geoip/cn.list", "cn-ip-full.list", "ip", "direct"),
     ("ChinaIPLite", "geo-lite/geoip/cn.list", "cn-ip-lite.list", "ip", "direct"),
     (
-        "OverseasFull",
+        "GlobalDomainFull",
         "geo/geosite/geolocation-!cn.list",
-        "overseas-full.list",
+        "global-domain-full.list",
         "domain",
         "Proxy",
     ),
-    ("OverseasLite", "geo-lite/geosite/proxy.list", "overseas-lite.list", "domain", "Proxy"),
+    ("GlobalDomainLite", "geo-lite/geosite/proxy.list", "global-domain-lite.list", "domain", "Proxy"),
+)
+
+COMBINED_CATEGORIES = (
+    ("ChinaCombinedFull", ("cn-full.list", "cn-ip-full.list"), "direct"),
+    ("ChinaCombinedLite", ("cn-lite.list", "cn-ip-lite.list"), "direct"),
+    ("GlobalFull", ("global-domain-full.list", "global-ip-full.list"), "Proxy"),
 )
 
 CATEGORIES = (
@@ -89,6 +95,25 @@ CATEGORIES = (
             "qx_notes": (f"Upstream: MetaCubeX/meta-rules-dat {upstream_path}",),
         }
         for name, upstream_path, source_name, _kind, policy in UPSTREAM_EXTRAS
+    ),
+    {
+        "name": "GlobalIPFull",
+        "source": ROOT / "source" / "upstream" / "global-ip-full.list",
+        "policy": "Proxy",
+        "quantumultx": ROOT / "QuantumultX" / "Rules" / "GlobalIPFull.list",
+        "fallback": True,
+        "qx_notes": ("Upstream: MetaCubeX/meta-rules-dat country-code GeoIP lists; cn excluded.",),
+    },
+    *(
+        {
+            "name": name,
+            "sources": tuple(ROOT / "source" / "upstream" / source for source in source_names),
+            "policy": policy,
+            "quantumultx": ROOT / "QuantumultX" / "Rules" / f"{name}.list",
+            "fallback": True,
+            "qx_notes": ("Combined domain and IP rules.",),
+        }
+        for name, source_names, policy in COMBINED_CATEGORIES
     ),
 )
 
@@ -243,7 +268,8 @@ def assert_category_constraints(category: dict, rules: list[Rule]) -> None:
 
 
 def compile_category(category: dict) -> list[Rule]:
-    rules = dedupe_rules(load_source(category["source"]))
+    source_paths = category.get("sources", (category.get("source"),))
+    rules = dedupe_rules([rule for source in source_paths for rule in load_source(source)])
     if not rules:
         raise RuleError(f"{category['name']}: no rules after normalization")
     assert_category_constraints(category, rules)

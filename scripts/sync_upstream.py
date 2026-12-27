@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import sys
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -12,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import ROOT, RuleError, UPSTREAM_CATEGORIES, UPSTREAM_EXTRAS, parse_source_line
 
-UPSTREAM_ROOT = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite"
+UPSTREAM_ROOT = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta"
 
 
 def normalize_list(text: str, source: str, kind: str = "domain") -> str:
@@ -56,7 +59,7 @@ def sync() -> int:
         for name, upstream_path, source_name, kind, _policy in UPSTREAM_EXTRAS
     ]
     for name, upstream_path, source_name, kind in sources:
-        url = f"https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/{upstream_path}"
+        url = f"{UPSTREAM_ROOT}/{upstream_path}"
         request = Request(url, headers={"User-Agent": "fisholv-rules-sync/1.0"})
         try:
             with urlopen(request, timeout=30) as response:
@@ -65,6 +68,54 @@ def sync() -> int:
             raise RuleError(f"failed to fetch {name} ({upstream_path}): {exc}") from exc
         path = ROOT / "source" / "upstream" / source_name
         pending.append((path, normalize_list(text, upstream_path, kind)))
+
+    # Build a single global GeoIP snapshot from upstream country-code lists.
+    # There is no equivalent geo-lite global GeoIP list, so only the full
+    # aggregate is published. China is omitted to keep the Global policy from
+    # shadowing the China direct-IP rules.
+    api_url = "https://api.github.com/repos/MetaCubeX/meta-rules-dat/contents/geo/geoip?ref=meta"
+    request = Request(api_url, headers={"User-Agent": "fisholv-rules-sync/1.0", "Accept": "application/vnd.github+json"})
+    try:
+        with urlopen(request, timeout=30) as response:
+            entries = json.loads(response.read().decode("utf-8"))
+    except (URLError, TimeoutError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuleError(f"failed to list upstream GeoIP country files: {exc}") from exc
+    country_files = sorted(
+        entry["name"] for entry in entries
+        if entry.get("type") == "file"
+        and re.fullmatch(r"[a-z]{2}\.list", entry.get("name", ""))
+        and entry["name"] != "cn.list"
+    )
+    if not country_files:
+        raise RuleError("upstream GeoIP country file listing is empty")
+
+    def fetch_country(filename: str) -> tuple[str, str]:
+        upstream_path = f"geo/geoip/{filename}"
+        url = f"{UPSTREAM_ROOT}/{upstream_path}"
+        req = Request(url, headers={"User-Agent": "fisholv-rules-sync/1.0"})
+        try:
+            with urlopen(req, timeout=45) as response:
+                text = response.read().decode("utf-8")
+        except (URLError, TimeoutError, UnicodeDecodeError) as exc:
+            raise RuleError(f"failed to fetch global GeoIP source {upstream_path}: {exc}") from exc
+        return filename, normalize_list(text, upstream_path, "ip")
+
+    fetched: dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = {pool.submit(fetch_country, filename): filename for filename in country_files}
+        for future in as_completed(futures):
+            filename, content = future.result()
+            fetched[filename] = content
+    aggregate_lines = ["# Synced from MetaCubeX/meta-rules-dat (meta/geo/geoip country-code lists; cn excluded)"]
+    seen_ip_rules: set[str] = set()
+    for filename in country_files:
+        for line in fetched[filename].splitlines()[1:]:
+            if line not in seen_ip_rules:
+                aggregate_lines.append(line)
+                seen_ip_rules.add(line)
+    if len(aggregate_lines) == 1:
+        raise RuleError("global GeoIP aggregate is empty")
+    pending.append((ROOT / "source" / "upstream" / "global-ip-full.list", "\n".join(aggregate_lines) + "\n"))
 
     # Do not partially replace snapshots if any upstream fetch or parse failed.
     for path, content in pending:
