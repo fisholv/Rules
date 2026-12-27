@@ -42,7 +42,6 @@
 | `Microsoft` | `microsoft` | Microsoft 服务，覆盖 OneDrive。 |
 | `Netflix` | `netflix` | Netflix。 |
 | `Nintendo` | `nintendo` | Nintendo 游戏服务。 |
-| `OKX` | `okx` | 欧易交易平台及相关服务。 |
 | `PayPal` | `paypal` | PayPal。 |
 | `Porn` | `category-porn` | 上游范围明显大于 Repcz 的小型清单。 |
 | `PrimeVideo` | `primevideo` | Prime Video。 |
@@ -90,7 +89,7 @@ AI 分类分为 `AI-CN` 和 `AI`：前者建议直连，后者策略由 QX 配�
 
 ## 配置示例
 
-将选用的规则 URL 加入 `[filter_remote]`。下面示例使用 VoWiFi、中国域名/IP 规则、Apple 区域拆分和 OKX；按需增删服务规则：
+将选用的规则 URL 加入 `[filter_remote]`。下面示例使用 VoWiFi、AI、中国域名/IP 规则和 Apple 区域拆分；按需增删服务规则：
 
 ```ini
 [filter_remote]
@@ -101,7 +100,6 @@ https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AppleCN.l
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Apple.list, tag=Apple, force-policy=Apple, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaDomain.list, tag=ChinaDomain, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaIP.list, tag=ChinaIP, force-policy=direct, update-interval=86400, opt-parser=false, enabled=true
-https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/OKX.list, tag=OKX, force-policy=OKX, update-interval=86400, opt-parser=false, enabled=true
 ```
 
 在 `[filter_local]` 最后添加兜底规则：
