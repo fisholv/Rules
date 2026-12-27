@@ -1,0 +1,9 @@
+# Synced from MetaCubeX/meta-rules-dat (meta/geo/geosite)
+DOMAIN-SUFFIX,ad.weixin.qq.com
+DOMAIN-SUFFIX,badjs.weixinbridge.com
+DOMAIN-SUFFIX,servicewechat.com
+DOMAIN-SUFFIX,wechat.com
+DOMAIN-SUFFIX,wechatpay.cn
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,weixinbridge.com
+DOMAIN-SUFFIX,weixinsxy.com

@@ -1,0 +1,30 @@
+# NAME: AppleMedia
+# REPO: https://github.com/fisholv/Rules
+# HOST: 7
+# HOST-SUFFIX: 14
+# HOST-KEYWORD: 0
+# IP-CIDR: 0
+# IP6-CIDR: 0
+# TOTAL: 21
+# Combined domain and IP rules.
+HOST-SUFFIX,applemusic.berlin
+HOST-SUFFIX,applemusic.co
+HOST-SUFFIX,applemusic.com
+HOST-SUFFIX,applemusic.com.au
+HOST-SUFFIX,applemusic.hamburg
+HOST-SUFFIX,applemusic.wang
+HOST-SUFFIX,applemusicconnect.com
+HOST-SUFFIX,applemusicfestival.com
+HOST-SUFFIX,music.apple.com
+HOST-SUFFIX,musickit.net
+HOST-SUFFIX,wwwapplemusic.com
+HOST,amp-api-edge.media.apple.com
+HOST-SUFFIX,applepodcasts.com
+HOST-SUFFIX,podcasts.apple.com
+HOST-SUFFIX,tv.apple.com
+HOST,apple-tv-plus-press.apple.com
+HOST,hls-amt.itunes.apple.com
+HOST,hls.itunes.apple.com
+HOST,np-edge.itunes.apple.com
+HOST,play-edge.itunes.apple.com
+HOST,uts-api.itunes.apple.com

@@ -1,0 +1,16 @@
+# NAME: WeChat
+# REPO: https://github.com/fisholv/Rules
+# HOST: 0
+# HOST-SUFFIX: 7
+# HOST-KEYWORD: 0
+# IP-CIDR: 0
+# IP6-CIDR: 0
+# TOTAL: 7
+# Upstream: MetaCubeX/meta-rules-dat geo/geosite/tencent.list
+HOST-SUFFIX,ad.weixin.qq.com
+HOST-SUFFIX,servicewechat.com
+HOST-SUFFIX,wechat.com
+HOST-SUFFIX,wechatpay.cn
+HOST-SUFFIX,weixin.com
+HOST-SUFFIX,weixinbridge.com
+HOST-SUFFIX,weixinsxy.com

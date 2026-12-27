@@ -1,0 +1,14 @@
+# NAME: Bahamut
+# REPO: https://github.com/fisholv/Rules
+# HOST: 2
+# HOST-SUFFIX: 3
+# HOST-KEYWORD: 0
+# IP-CIDR: 0
+# IP6-CIDR: 0
+# TOTAL: 5
+# Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/bahamut.list
+HOST-SUFFIX,bahamut.akamaized.net
+HOST-SUFFIX,bahamut.com.tw
+HOST-SUFFIX,gamer.com.tw
+HOST,gamer-cds.cdn.hinet.net
+HOST,gamer2-cds.cdn.hinet.net
