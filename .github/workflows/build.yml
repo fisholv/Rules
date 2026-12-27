@@ -32,10 +32,12 @@ jobs:
         run: python scripts/sync_upstream.py
 
       - name: Build all client rule formats
+        id: build
         continue-on-error: true
         run: python scripts/build.py
 
       - name: Validate generated rules
+        id: validate
         continue-on-error: true
         run: python scripts/validate.py
 
@@ -54,6 +56,10 @@ jobs:
 
       - name: Summarize skipped rule sets
         if: always()
+        env:
+          SYNC_OUTCOME: ${{ steps.sync.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          VALIDATE_OUTCOME: ${{ steps.validate.outcome }}
         run: |
           python - <<'PY'
           import json
@@ -62,6 +68,13 @@ jobs:
           from pathlib import Path
 
           failures = []
+          for step, outcome in (
+              ("upstream sync", os.environ.get("SYNC_OUTCOME")),
+              ("build", os.environ.get("BUILD_OUTCOME")),
+              ("validation", os.environ.get("VALIDATE_OUTCOME")),
+          ):
+              if outcome != "success":
+                  failures.append({"name": step, "error": f"workflow step ended with {outcome}"})
           for filename in (".upstream-sync-failures.json", ".rule-build-failures.json"):
               path = Path(filename)
               if path.is_file():
