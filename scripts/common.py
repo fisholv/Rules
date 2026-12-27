@@ -22,7 +22,12 @@ QX_TYPES = tuple(QX_TYPE_MAP.values())
 
 # Future exporters (Shadowrocket, Clash classical/text) register here
 # without changing source/ rule files.
-ENABLED_EXPORTERS = ("quantumultx",)
+ENABLED_EXPORTERS = ("quantumultx", "shadowrocket", "clash")
+EXPORTER_OUTPUT_DIRS = {
+    "quantumultx": ROOT / "QuantumultX" / "Rules",
+    "shadowrocket": ROOT / "Shadowrocket" / "Rules",
+    "clash": ROOT / "Clash" / "Rules",
+}
 
 UPSTREAM_CATEGORIES = (
     ("Google", "google"),
