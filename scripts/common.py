@@ -26,8 +26,6 @@ ENABLED_EXPORTERS = ("quantumultx",)
 
 UPSTREAM_CATEGORIES = (
     ("Google", "google"),
-    ("GPT", "openai"),
-    ("Claude", "anthropic"),
     ("Bilibili", "bilibili"),
     ("Apple", "apple"),
     ("Microsoft", "microsoft"),
@@ -56,6 +54,8 @@ UPSTREAM_CATEGORIES = (
 )
 
 UPSTREAM_EXTRAS = (
+    ("AICN", "geo/geosite/category-ai-cn.list", "category-ai-cn.list", "domain", "direct"),
+    ("AI", "geo/geosite/category-ai-!cn.list", "category-ai-!cn.list", "domain", "AI"),
     ("ChinaDomain", "geo/geosite/cn.list", "cn-domain.list", "domain", "direct"),
     ("ChinaIP", "geo/geoip/cn.list", "cn-ip.list", "ip", "direct"),
     ("AppleCN", "geo/geosite/apple@cn.list", "apple-cn.list", "domain", "AppleCN"),
