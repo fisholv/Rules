@@ -6,7 +6,6 @@
 
 [![Build and validate rules](https://github.com/fisholv/Rules/actions/workflows/build.yml/badge.svg)](https://github.com/fisholv/Rules/actions/workflows/build.yml)
 
-<sub>Last updated: 2026-12-27 22:08 (UTC+8)</sub> <!-- LAST_UPDATED -->
 
 </div>
 
