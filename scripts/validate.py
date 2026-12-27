@@ -129,12 +129,9 @@ def _rule_covers_value(rule, other) -> bool:
 
 
 def validate_cross_category_overlaps() -> None:
-    from common import ALLOWED_SUFFIX_OVERLAPS
-
     compiled = {category["name"]: compile_category(category) for category in CATEGORIES}
     names = [category["name"] for category in CATEGORIES]
-    allowed = {(specific, broader) for specific, broader, _ in ALLOWED_SUFFIX_OVERLAPS}
-    unexpected: list[str] = []
+    overlap_counts: Counter[tuple[str, str]] = Counter()
 
     for i, left_name in enumerate(names):
         for right_name in names[i + 1 :]:
@@ -146,28 +143,17 @@ def validate_cross_category_overlaps() -> None:
                     right_covers_left = _rule_covers_value(right, left)
                     if not left_covers_right and not right_covers_left:
                         continue
-                    # Broader suffix in an earlier category covering a later one
-                    # is only allowed for documented first-match cases.
-                    if left_covers_right and left.type in {"DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}:
-                        if (right_name, left_name) not in allowed and (left_name, right_name) not in allowed:
-                            unexpected.append(
-                                f"{left_name} {left.source_line()} covers {right_name} {right.source_line()}"
-                            )
-                    elif right_covers_left and right.type in {"DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}:
-                        if (left_name, right_name) not in allowed and (right_name, left_name) not in allowed:
-                            unexpected.append(
-                                f"{right_name} {right.source_line()} covers {left_name} {left.source_line()}"
-                            )
-                    elif left.value == right.value and left.type == right.type:
-                        unexpected.append(
-                            f"duplicate {left.source_line()} in {left_name} and {right_name}"
-                        )
+                    overlap_counts[(left_name, right_name)] += 1
 
-    if unexpected:
-        preview = "\n  ".join(unexpected[:30])
-        more = "" if len(unexpected) <= 30 else f"\n  ... {len(unexpected) - 30} more"
-        raise RuleError(f"unexpected cross-category overlaps:\n  {preview}{more}")
-    print("ok cross-category overlaps: VoWiFi is the only configured category")
+    if overlap_counts:
+        summary = ", ".join(
+            f"{left}/{right}={count}"
+            for (left, right), count in sorted(overlap_counts.items())
+        )
+        print(f"reported cross-category domain overlaps: {summary}")
+        print("  load narrower service filters before broad platform filters (see README)")
+    else:
+        print("ok cross-category overlaps: none")
 
 
 def main() -> int:

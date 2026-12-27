@@ -1,49 +1,73 @@
 # Rules
 
-个人分流规则仓库。目前只维护 **VoWiFi / ePDG** 规则，并生成 Quantumult X 可用列表。
+Personal routing rules for Quantumult X. This repository keeps a manually maintained VoWiFi list and converts selected MetaCubeX GeoSite lists into QX rules.
 
-## 文件结构
+## Rule sets
 
-```text
-source/VoWiFi.list
-QuantumultX/Rules/VoWiFi.list
-scripts/build.py
-scripts/validate.py
-scripts/common.py
-.github/workflows/build.yml
-```
+| QX list | MetaCubeX GeoSite source | Notes |
+| --- | --- | --- |
+| VoWiFi | Maintained locally | Includes Ultra Mobile's T-Mobile ePDG domain; excludes MCC 460. |
+| Google | `google` | Also covers Gemini and Google services. |
+| GPT | `openai` | OpenAI / ChatGPT. |
+| Claude | `anthropic` | Claude and Anthropic services. |
+| Bilibili | `bilibili` | |
+| Apple | `apple` | |
+| Microsoft | `microsoft` | |
+| Steam | `steam` | |
+| PayPal | `paypal` | |
+| X | `x` | Includes Grok domains from upstream. |
+| YouTube | `youtube` | |
+| Spotify | `spotify` | |
+| GitHub | `github` | |
+| Disney | `disney` | |
+| TikTok | `tiktok` | |
+| Telegram | `telegram` | |
+| Meta | `meta` | Includes Muse domains such as `meta.ai` and `muse.ai`. |
 
-`source/VoWiFi.list` 是不带策略名的规范源；构建脚本会规范化、去重并生成 QX 规则。其他 AI、Google、Streaming 规则已从仓库移除。
+Upstream source snapshots are stored in `source/upstream/`. The generated QX lists are under `QuantumultX/Rules/`.
 
-## VoWiFi 规则说明
+## QX rule priority
 
-- 覆盖公开清单中的运营商 Wi-Fi Calling / ePDG 域名。
-- 排除中国大陆运营商 MCC 460，避免中国移动相关 ePDG 命中这条规则。
-- 包含美国 T-Mobile 网络的 ePDG 规则（MCC 310 / MNC 260，Ultra Mobile 使用该网络）。
-- 不使用 `pub.3gppnetwork.org` 这种宽泛后缀，以免误匹配 MCC 460。
-- 未加入无法核实的宽 IP 网段。
+Some upstream categories share infrastructure domains. For example, Microsoft includes Azure-hosted endpoints used by other services, Google overlaps with YouTube, and X includes Grok. Quantumult X uses the first matching rule, so place the VoWiFi list first, then specific service lists, then broad platform lists. A practical order is:
 
-## Quantumult X 配置
+1. VoWiFi
+2. GPT, Claude, Bilibili, Steam, PayPal, X, YouTube, Spotify, GitHub, Disney, TikTok, Telegram
+3. Apple, Microsoft, Meta, Google
 
-把下面资源放到 `[filter_remote]` 靠前位置：
+Gemini follows Google, Muse follows Meta, and Grok follows X by design. These are not separate rule sets.
+
+## Quantumult X setup
+
+Add each desired file under `[filter_remote]`, in the priority order above. Example:
 
 ```ini
 https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/VoWiFi.list, tag=VoWiFi, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/GPT.list, tag=GPT, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Claude.list, tag=Claude, update-interval=86400, opt-parser=false, enabled=true
 ```
 
-在 `[policy]` 中配置对应策略组；代理节点需支持 UDP：
+Each rule file contains its category's policy name. Add matching policies to `[policy]`, or edit the category `policy` value in `scripts/common.py` and rebuild.
 
-```ini
-static=VoWiFi, direct, 你的UDP节点
-```
+## Update process
 
-选择直连或 UDP 代理由你在 QX 的 VoWiFi 策略组中控制。规则只匹配 VoWiFi/ePDG 域名，不按 UDP 500/4500 端口全局分流。
+GitHub Actions downloads the selected `.list` files from MetaCubeX's `meta` branch, normalizes them into the repository's canonical source format, builds QX lists, and validates the result. The workflow runs on pushes, pull requests, manual dispatch, and daily at 22:30 UTC. Scheduled and manual runs commit changed upstream snapshots and generated files; pull request runs only build and validate.
 
-## 本地构建与校验
+If any upstream fetch or parsing step fails, the sync script leaves all existing snapshots untouched. New upstream entry formats fail validation rather than being silently dropped.
+
+## Local build and acceptance checks
 
 ```bash
+python3 scripts/sync_upstream.py
 python3 scripts/build.py
 python3 scripts/validate.py
 ```
 
-校验会检查 QX 语法、重复项、源文件与生成文件一致性，以及 VoWiFi 规则中不存在 MCC 460 或过宽的 3GPP 后缀。
+Acceptance checks cover:
+
+- all configured upstream categories have non-empty source snapshots;
+- every generated QX line uses a supported type and the configured policy;
+- generated files exactly match normalized source data and contain no duplicate rules;
+- VoWiFi still excludes MCC 460 and broad 3GPP suffixes;
+- cross-category overlaps are reported for review, not silently treated as missing data.
+
+Upstream project: [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat).

@@ -24,7 +24,25 @@ QX_TYPES = tuple(QX_TYPE_MAP.values())
 # without changing source/ rule files.
 ENABLED_EXPORTERS = ("quantumultx",)
 
-# Only the VoWiFi category is maintained in this repository.
+UPSTREAM_CATEGORIES = (
+    ("Google", "google"),
+    ("GPT", "openai"),
+    ("Claude", "anthropic"),
+    ("Bilibili", "bilibili"),
+    ("Apple", "apple"),
+    ("Microsoft", "microsoft"),
+    ("Steam", "steam"),
+    ("PayPal", "paypal"),
+    ("X", "x"),
+    ("YouTube", "youtube"),
+    ("Spotify", "spotify"),
+    ("GitHub", "github"),
+    ("Disney", "disney"),
+    ("TikTok", "tiktok"),
+    ("Telegram", "telegram"),
+    ("Meta", "meta"),
+)
+
 CATEGORIES = (
     {
         "name": "VoWiFi",
@@ -35,9 +53,21 @@ CATEGORIES = (
         "forbid_blanket_3gpp": True,
         "qx_notes": ("Chinese carriers (MCC 460) are excluded.",),
     },
+    *(
+        {
+            "name": name,
+            "upstream_geosite": geosite,
+            "source": ROOT / "source" / "upstream" / f"{geosite}.list",
+            "policy": name,
+            "quantumultx": ROOT / "QuantumultX" / "Rules" / f"{name}.list",
+            "qx_notes": (f"Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/{geosite}.list",),
+        }
+        for name, geosite in UPSTREAM_CATEGORIES
+    ),
 )
 
-# No cross-category overlaps when VoWiFi is the only configured category.
+# Service categories intentionally retain upstream overlaps. The validator reports
+# them so users can put narrower service filters before broad platform filters.
 ALLOWED_SUFFIX_OVERLAPS = ()
 
 DOMAIN_RE = re.compile(

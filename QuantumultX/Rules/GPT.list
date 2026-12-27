@@ -1,0 +1,38 @@
+# NAME: GPT
+# REPO: https://github.com/fisholv/Rules
+# HOST: 12
+# HOST-SUFFIX: 17
+# HOST-KEYWORD: 0
+# IP-CIDR: 0
+# IP6-CIDR: 0
+# TOTAL: 29
+# Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/openai.list
+HOST-SUFFIX,chat.com,GPT
+HOST-SUFFIX,chatgpt.com,GPT
+HOST-SUFFIX,chatgpt.livekit.cloud,GPT
+HOST-SUFFIX,chatgpt.site,GPT
+HOST-SUFFIX,crixet.com,GPT
+HOST-SUFFIX,host.livekit.cloud,GPT
+HOST-SUFFIX,oaistatic.com,GPT
+HOST-SUFFIX,oaistatsig.com,GPT
+HOST-SUFFIX,oaiusercontent.com,GPT
+HOST-SUFFIX,openai.com,GPT
+HOST-SUFFIX,openai.com.cdn.cloudflare.net,GPT
+HOST-SUFFIX,openai.org,GPT
+HOST-SUFFIX,openaifoundation.org,GPT
+HOST-SUFFIX,openaimerge.com,GPT
+HOST-SUFFIX,searchgpt.com,GPT
+HOST-SUFFIX,sora.com,GPT
+HOST-SUFFIX,turn.livekit.cloud,GPT
+HOST,browser-intake-datadoghq.com,GPT
+HOST,o207216.ingest.sentry.io,GPT
+HOST,o207216.ingest.us.sentry.io,GPT
+HOST,o33249.ingest.sentry.io,GPT
+HOST,o33249.ingest.us.sentry.io,GPT
+HOST,openai.qualtrics.com,GPT
+HOST,openaiapi-site.azureedge.net,GPT
+HOST,openaiassets.blob.core.windows.net,GPT
+HOST,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,GPT
+HOST,openaicom.imgix.net,GPT
+HOST,openaicomproductionae4b.blob.core.windows.net,GPT
+HOST,production-openaicom-storage.azureedge.net,GPT
