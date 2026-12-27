@@ -71,6 +71,7 @@ def build() -> int:
             "GlobalDomainFull", "GlobalDomainLite", "GlobalIPFull", "GlobalFull",
             "ChinaFull", "ChinaLite", "ChinaIPFull", "ChinaIPLite",
             "ChinaCombinedFull", "ChinaCombinedLite", "Blizzard", "EA", "Epic", "UBI", "Xbox", "GPT", "Claude",
+            "AppleMedia", "AppleServers", "Cloudflare", "Instagram", "OneDrive", "Oracle", "WeChat",
         )
     ] + [
         ROOT / "source" / "upstream" / name
@@ -78,7 +79,9 @@ def build() -> int:
             "global-domain-full.list", "global-domain-lite.list", "global-ip-full.list",
             "cn-full.list", "cn-lite.list", "cn-ip-full.list", "cn-ip-lite.list",
             "blizzard.list", "ea.list", "epicgames.list", "ubisoft.list", "xbox.list",
-            "openai.list", "anthropic.list",
+            "openai.list", "anthropic.list", "apple-pki.list", "apple-music.list",
+            "apple-podcasts.list", "apple-tvplus.list", "cloudflare.list",
+            "instagram.list", "onedrive.list", "oracle.list", "wechat.list",
         )
     ]
     for retired_path in retired_paths:
