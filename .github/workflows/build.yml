@@ -1,0 +1,29 @@
+name: Build and validate rules
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 4 * * 1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Quantumult X rules
+        run: python scripts/build.py
+
+      - name: Validate generated rules
+        run: python scripts/validate.py
+
+      - name: Ensure generated files are committed
+        run: git diff --exit-code
