@@ -121,7 +121,7 @@ python3 scripts/build.py
 python3 scripts/validate.py
 ```
 
-校验会检查 QX、小火箭和 Clash 三种输出与共享源一致，无策略名、无重复项、IPv4 / IPv6 CIDR 有效，并检查 VoWiFi 的 MCC 460 排除条件及服务分类之间的域名重叠。
+校验会检查 QX、小火箭和 Clash 三种输出与共享源一致：QX 每行带分类默认策略（IP 规则为策略在前、`no-resolve` 在后），小火箭和 Clash 不带策略名；同时检查无重复项、IPv4 / IPv6 CIDR 有效，并检查 VoWiFi 的 MCC 460 排除条件及服务分类之间的域名重叠。
 
 上游项目：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)。
 

@@ -47,7 +47,7 @@ def parse_qx_rules(path: Path) -> list[tuple[str, str, str, str]]:
             raise RuleError(f"{path}:{lineno}: expected rule with a policy field, got {line!r}")
         rule_type, value = parts[0], parts[1]
         if len(parts) == 4:
-            extra, policy = parts[2], parts[3]
+            policy, extra = parts[2], parts[3]
         else:
             policy, extra = parts[2], ""
         if rule_type not in QX_LINE_RE_TYPES:

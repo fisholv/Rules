@@ -140,7 +140,7 @@ class Rule:
     def qx_line(self, policy: str) -> str:
         qx_type = QX_TYPE_MAP[self.type]
         if self.extra:
-            return f"{qx_type},{self.value},{self.extra},{policy}"
+            return f"{qx_type},{self.value},{policy},{self.extra}"
         return f"{qx_type},{self.value},{policy}"
 
 
