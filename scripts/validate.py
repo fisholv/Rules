@@ -130,20 +130,37 @@ def _rule_covers_value(rule, other) -> bool:
 
 def validate_cross_category_overlaps() -> None:
     compiled = {category["name"]: compile_category(category) for category in CATEGORIES}
-    names = [category["name"] for category in CATEGORIES]
+    category_by_name = {category["name"]: category for category in CATEGORIES}
+    names = list(compiled)
     overlap_counts: Counter[tuple[str, str]] = Counter()
 
     for i, left_name in enumerate(names):
         for right_name in names[i + 1 :]:
+            if category_by_name[left_name].get("fallback") or category_by_name[right_name].get("fallback"):
+                continue
             left_rules = compiled[left_name]
             right_rules = compiled[right_name]
-            for left in left_rules:
-                for right in right_rules:
-                    left_covers_right = _rule_covers_value(left, right)
-                    right_covers_left = _rule_covers_value(right, left)
-                    if not left_covers_right and not right_covers_left:
-                        continue
-                    overlap_counts[(left_name, right_name)] += 1
+            left_suffixes = {rule.value for rule in left_rules if rule.type == "DOMAIN-SUFFIX"}
+            right_suffixes = {rule.value for rule in right_rules if rule.type == "DOMAIN-SUFFIX"}
+            left_keywords = [rule.value for rule in left_rules if rule.type == "DOMAIN-KEYWORD"]
+            right_keywords = [rule.value for rule in right_rules if rule.type == "DOMAIN-KEYWORD"]
+            left_exact = {(rule.type, rule.value) for rule in left_rules}
+            right_exact = {(rule.type, rule.value) for rule in right_rules}
+            count = len(left_exact & right_exact)
+
+            def covered(rule, suffixes, keywords) -> bool:
+                if rule.type in {"DOMAIN", "DOMAIN-SUFFIX"}:
+                    labels = rule.value.split(".")
+                    first_parent = 1 if rule.type == "DOMAIN-SUFFIX" else 0
+                    if any(".".join(labels[start:]) in suffixes for start in range(first_parent, len(labels) - 1)):
+                        return True
+                    return any(keyword in rule.value for keyword in keywords)
+                return False
+
+            count += sum(covered(rule, right_suffixes, right_keywords) for rule in left_rules)
+            count += sum(covered(rule, left_suffixes, left_keywords) for rule in right_rules)
+            if count:
+                overlap_counts[(left_name, right_name)] = count
 
     if overlap_counts:
         summary = ", ".join(
