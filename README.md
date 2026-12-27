@@ -20,46 +20,49 @@
 
 ## 规则集
 
-### VoWiFi 与常用服务
+### VoWiFi
 
-| 规则 | 上游分类 | 用途 |
-|:--|:--|:--|
-| `VoWiFi` | 手动维护 | Ultra Mobile / T-Mobile 的 ePDG 域名；排除 MCC 460，避免匹配中国大陆运营商。 |
-| `AI` | `category-ai-!cn` | 非中国 AI 服务及相关工具，策略由 QX 配置指定。 |
-| `AI-CN` | `category-ai-cn` | 中国 AI 服务，建议设置为直连。 |
-| `Apple` | `apple` | Apple 服务基础分类。 |
-| `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 |
-| `Bahamut` | `bahamut` | 游戏服务分类；上游 `Game` 未覆盖，单独保留。 |
-| `Bilibili` | `bilibili` | 哔哩哔哩。 |
-| `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 |
-| `Disney` | `disney` | Disney。 |
-| `Game` | `category-games` | 上游游戏分类。 |
-| `GitHub` | `github` | GitHub。 |
-| `Google` | `google` | Google 服务，包含 Gemini。 |
-| `HBO` | `hbo` | HBO。 |
-| `Meta` | `meta` | Meta 服务，覆盖 Instagram、Facebook 和 Muse 相关域名。 |
-| `Microsoft` | `microsoft` | Microsoft 服务，覆盖 OneDrive。 |
-| `Netflix` | `netflix` | Netflix。 |
-| `Nintendo` | `nintendo` | Nintendo 游戏服务。 |
-| `PayPal` | `paypal` | PayPal。 |
-| `Porn` | `category-porn` | 上游范围明显大于 Repcz 的小型清单。 |
-| `PrimeVideo` | `primevideo` | Prime Video。 |
-| `Reddit` | `reddit` | Reddit。 |
-| `Spotify` | `spotify` | Spotify。 |
-| `Steam` | `steam` | Steam。 |
-| `Telegram` | `telegram` | Telegram。 |
-| `TikTok` | `tiktok` | TikTok。 |
-| `X` | `x` | X 服务，包含 Grok 相关域名。 |
-| `YouTube` | `youtube` | YouTube。 |
+| 规则 | 上游分类 | 内容 | 订阅URL |
+|:--|:--|:--|:--|
+| `VoWiFi` | 手动维护 | Ultra Mobile / T-Mobile 的 ePDG 域名；排除 MCC 460，避免匹配中国大陆运营商。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/VoWiFi.list) |
 
-### 中国规则
+### CN规则
 
-| 规则 | 内容 | 适用场景 |
-|:--|:--|:--|
-| `ChinaDomain` | 中国域名 | 使用 mihomo 上游 `geo/geosite/cn.list`。 |
-| `ChinaIP` | 中国 IPv4 / IPv6 | 使用 mihomo 上游 `geo/geoip/cn.list`。 |
+| 规则 | 上游分类 | 内容 | 订阅URL |
+|:--|:--|:--|:--|
+| `ChinaDomain` | mihomo `geo/geosite/cn` | 中国域名规则，建议策略设为 `direct`。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaDomain.list) |
+| `ChinaIP` | mihomo `geo/geoip/cn` | 中国 IPv4 / IPv6 规则，建议策略设为 `direct`。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/ChinaIP.list) |
 
-中国规则的策略名为 `direct`。
+### 常用服务
+
+| 规则 | 上游分类 | 内容 | 订阅URL |
+|:--|:--|:--|:--|
+| `AI` | `category-ai-!cn` | 非中国 AI 服务及相关工具；策略由 QX 配置指定。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI.list) |
+| `AI-CN` | `category-ai-cn` | 中国 AI 服务；建议策略设为 `direct`。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI-CN.list) |
+| `Apple` | `apple` | Apple 服务基础分类。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Apple.list) |
+| `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AppleCN.list) |
+| `Bahamut` | `bahamut` | 游戏服务分类；上游 `Game` 未覆盖，单独保留。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Bahamut.list) |
+| `Bilibili` | `bilibili` | 哔哩哔哩。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Bilibili.list) |
+| `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/CDN.list) |
+| `Disney` | `disney` | Disney。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Disney.list) |
+| `Game` | `category-games` | 上游游戏分类。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Game.list) |
+| `GitHub` | `github` | GitHub。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/GitHub.list) |
+| `Google` | `google` | Google 服务，包含 Gemini。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Google.list) |
+| `HBO` | `hbo` | HBO。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/HBO.list) |
+| `Meta` | `meta` | Meta 服务，覆盖 Instagram、Facebook 和 Muse 相关域名。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Meta.list) |
+| `Microsoft` | `microsoft` | Microsoft 服务，覆盖 OneDrive。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Microsoft.list) |
+| `Netflix` | `netflix` | Netflix。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Netflix.list) |
+| `Nintendo` | `nintendo` | Nintendo 游戏服务。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Nintendo.list) |
+| `PayPal` | `paypal` | PayPal。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/PayPal.list) |
+| `Porn` | `category-porn` | 上游成人内容分类。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Porn.list) |
+| `PrimeVideo` | `primevideo` | Prime Video。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/PrimeVideo.list) |
+| `Reddit` | `reddit` | Reddit。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Reddit.list) |
+| `Spotify` | `spotify` | Spotify。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Spotify.list) |
+| `Steam` | `steam` | Steam。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Steam.list) |
+| `Telegram` | `telegram` | Telegram。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Telegram.list) |
+| `TikTok` | `tiktok` | TikTok。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/TikTok.list) |
+| `X` | `x` | X 服务，包含 Grok 相关域名。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/X.list) |
+| `YouTube` | `youtube` | YouTube。 | [订阅](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/YouTube.list) |
 
 规则源快照位于 `source/upstream/`，生成的 QX 文件位于 [`QuantumultX/Rules`](https://github.com/fisholv/Rules/tree/main/QuantumultX/Rules)。
 
