@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (
     CATEGORIES,
     ENABLED_EXPORTERS,
+    EXPORTER_OUTPUT_DIRS,
     QX_TYPE_MAP,
     ROOT,
     Rule,
@@ -44,10 +45,19 @@ def render_quantumultx(category: dict, rules: list[Rule]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def render_shadowrocket(category: dict, rules: list[Rule]) -> str:
+    return "\n".join(rule.source_line() for rule in rules) + "\n"
+
+
+def render_clash(category: dict, rules: list[Rule]) -> str:
+    # Mihomo classical rule-provider text has no outbound policy on each entry.
+    return "\n".join(rule.source_line() for rule in rules) + "\n"
+
+
 EXPORTERS = {
-    "quantumultx": ("quantumultx", render_quantumultx),
-    # "shadowrocket": ...
-    # "clash": ...
+    "quantumultx": render_quantumultx,
+    "shadowrocket": render_shadowrocket,
+    "clash": render_clash,
 }
 
 
@@ -62,18 +72,21 @@ def build() -> int:
         raise RuleError(f"unknown exporters: {unknown}")
 
     expected_outputs = {
-        category.get("quantumultx") for category in CATEGORIES if category.get("quantumultx") is not None
+        output_dir / f"{category['name']}.list"
+        for category in CATEGORIES
+        for output_dir in EXPORTER_OUTPUT_DIRS.values()
     }
-    output_dir = ROOT / "QuantumultX" / "Rules"
     # Remove retired rule sets and source snapshots.
-    retired_paths = [
-        output_dir / f"{name}.list"
-        for name in (
+    retired_names = (
             "GlobalDomainFull", "GlobalDomainLite", "GlobalIPFull", "GlobalFull",
             "ChinaFull", "ChinaLite", "ChinaIPFull", "ChinaIPLite",
             "ChinaCombinedFull", "ChinaCombinedLite", "Blizzard", "EA", "Epic", "UBI", "Xbox", "GPT", "Claude",
-            "AppleMedia", "AppleServers", "Cloudflare", "Instagram", "OneDrive", "Oracle", "WeChat", "OKX",
-        )
+        "AppleMedia", "AppleServers", "Cloudflare", "Instagram", "OneDrive", "Oracle", "WeChat", "OKX",
+    )
+    retired_paths = [
+        output_dir / f"{name}.list"
+        for output_dir in EXPORTER_OUTPUT_DIRS.values()
+        for name in retired_names
     ] + [
         ROOT / "source" / "upstream" / name
         for name in (
@@ -103,11 +116,8 @@ def build() -> int:
         try:
             rules = compile_category(category)
             for exporter_name in ENABLED_EXPORTERS:
-                key, renderer = EXPORTERS[exporter_name]
-                output = category.get(key)
-                if output is None:
-                    continue
-                write_output(output, renderer(category, rules))
+                output = EXPORTER_OUTPUT_DIRS[exporter_name] / f"{name}.list"
+                write_output(output, EXPORTERS[exporter_name](category, rules))
                 print(f"wrote {output.relative_to(ROOT)} ({len(rules)} rules)")
         except RuleError as exc:
             build_failures.append({"name": name, "error": str(exc)})
