@@ -45,8 +45,11 @@ def parse_qx_rules(path: Path) -> list[tuple[str, str, str, str]]:
         parts = [p.strip() for p in line.split(",")]
         if len(parts) not in {3, 4}:
             raise RuleError(f"{path}:{lineno}: expected rule with a policy field, got {line!r}")
-        rule_type, value, policy = parts[0], parts[1], parts[2]
-        extra = parts[3] if len(parts) == 4 else ""
+        rule_type, value = parts[0], parts[1]
+        if len(parts) == 4:
+            extra, policy = parts[2], parts[3]
+        else:
+            policy, extra = parts[2], ""
         if rule_type not in QX_LINE_RE_TYPES:
             raise RuleError(f"{path}:{lineno}: unsupported QX type {rule_type!r}")
         if not value:
