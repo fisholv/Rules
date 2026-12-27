@@ -26,45 +26,45 @@
 | 规则 | 上游分类 | 用途 |
 |:--|:--|:--|
 | `VoWiFi` | 手动维护 | Ultra Mobile / T-Mobile 的 ePDG 域名；排除 MCC 460，避免匹配中国大陆运营商。 |
-| `Google` | `google` | Google 服务，包含 Gemini。 |
-| `GPT` | `openai` | OpenAI / ChatGPT。 |
-| `Claude` | `anthropic` | Claude。 |
-| `Meta` | `meta` | Meta 服务，包含 Muse 相关域名。 |
-| `X` | `x` | X 服务，包含 Grok 相关域名。 |
-| `OKX` | `okx` | 欧易交易平台及相关服务。 |
-| `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 |
 | `Apple` | `apple` | Apple 服务基础分类。 |
+| `AppleCN` | `apple@cn` | 中国 Apple 域名；应放在 `Apple` 前。 |
 | `AppleMedia` | `apple-music`、`apple-podcasts`、`apple-tvplus` | Apple 媒体服务合并分类。 |
 | `AppleServers` | `apple-pki` | Apple 证书与验证服务器。APNs 相关域名已由 Apple 分类覆盖。 |
-| `Microsoft` | `microsoft` | Microsoft 服务。 |
-| `Cloudflare` | `cloudflare` | Cloudflare 服务。 |
-| `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 |
-| `Instagram` | `instagram` | Instagram。Facebook 已由现有 `Meta` 分类覆盖。 |
-| `Netflix` | `netflix` | Netflix。 |
-| `HBO` | `hbo` | HBO。 |
-| `PrimeVideo` | `primevideo` | Prime Video。 |
-| `OneDrive` | `onedrive` | OneDrive。 |
-| `Oracle` | `oracle` | Oracle 服务。 |
-| `Reddit` | `reddit` | Reddit。 |
-| `WeChat` | `tencent` 中微信相关域名 | 从腾讯清单筛出 WeChat / Weixin 域名，不包含所有腾讯服务。 |
-| `Porn` | `category-porn` | 上游范围明显大于 Repcz 的小型清单。 |
 | `Bahamut` | `bahamut` | 游戏服务分类。 |
+| `Bilibili` | `bilibili` | 哔哩哔哩。 |
 | `Blizzard` | `blizzard` | 游戏服务分类。 |
+| `CDN` | `category-cdn-!cn` | 上游非中国 CDN 分类。 |
+| `Claude` | `anthropic` | Claude。 |
+| `Cloudflare` | `cloudflare` | Cloudflare 服务。 |
+| `Disney` | `disney` | Disney。 |
 | `EA` | `ea` | 游戏服务分类。 |
 | `Epic` | `epicgames` | 游戏服务分类。 |
 | `Game` | `category-games` | 上游游戏分类。 |
-| `Nintendo` | `nintendo` | Nintendo 游戏服务。 |
-| `UBI` | `ubisoft` | Ubisoft 游戏服务。 |
-| `Xbox` | `xbox` | Xbox 游戏服务。 |
-| `Bilibili` | `bilibili` | 哔哩哔哩。 |
-| `Steam` | `steam` | Steam。 |
-| `PayPal` | `paypal` | PayPal。 |
-| `YouTube` | `youtube` | YouTube。 |
-| `Spotify` | `spotify` | Spotify。 |
 | `GitHub` | `github` | GitHub。 |
-| `Disney` | `disney` | Disney。 |
-| `TikTok` | `tiktok` | TikTok。 |
+| `Google` | `google` | Google 服务，包含 Gemini。 |
+| `GPT` | `openai` | OpenAI / ChatGPT。 |
+| `HBO` | `hbo` | HBO。 |
+| `Instagram` | `instagram` | Instagram。Facebook 已由现有 `Meta` 分类覆盖。 |
+| `Meta` | `meta` | Meta 服务，包含 Muse 相关域名。 |
+| `Microsoft` | `microsoft` | Microsoft 服务。 |
+| `Netflix` | `netflix` | Netflix。 |
+| `Nintendo` | `nintendo` | Nintendo 游戏服务。 |
+| `OKX` | `okx` | 欧易交易平台及相关服务。 |
+| `OneDrive` | `onedrive` | OneDrive。 |
+| `Oracle` | `oracle` | Oracle 服务。 |
+| `PayPal` | `paypal` | PayPal。 |
+| `Porn` | `category-porn` | 上游范围明显大于 Repcz 的小型清单。 |
+| `PrimeVideo` | `primevideo` | Prime Video。 |
+| `Reddit` | `reddit` | Reddit。 |
+| `Spotify` | `spotify` | Spotify。 |
+| `Steam` | `steam` | Steam。 |
 | `Telegram` | `telegram` | Telegram。 |
+| `TikTok` | `tiktok` | TikTok。 |
+| `UBI` | `ubisoft` | Ubisoft 游戏服务。 |
+| `WeChat` | `tencent` 中微信相关域名 | 从腾讯清单筛出 WeChat / Weixin 域名，不包含所有腾讯服务。 |
+| `X` | `x` | X 服务，包含 Grok 相关域名。 |
+| `Xbox` | `xbox` | Xbox 游戏服务。 |
+| `YouTube` | `youtube` | YouTube。 |
 
 ### 中国规则
 
