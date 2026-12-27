@@ -73,11 +73,11 @@ jobs:
               for item in failures:
                   upstream = f" ({item['upstream']})" if item.get("upstream") else ""
                   lines.append(f"- **{item['name']}**{upstream}: {item['error']}")
-              summary_path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
-              print("\\n".join(lines))
+              summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+              print("\n".join(lines))
               sys.exit(1)
 
-          summary_path.write_text("## All rule sets updated and validated successfully\\n", encoding="utf-8")
+          summary_path.write_text("## All rule sets updated and validated successfully\n", encoding="utf-8")
           print("All rule sets updated and validated successfully.")
           PY
 
