@@ -24,7 +24,7 @@
 
 | 规则 | 上游分类 | 用途 |
 |:--|:--|:--|
-| `VoWiFi` | 手动维护 | Ultra Mobile / T-Mobile 的 ePDG 域名；排除 MCC 460，避免匹配中国移动等中国号码。 |
+| `VoWiFi` | 手动维护 | Ultra Mobile / T-Mobile 的 ePDG 域名；排除 MCC 460，避免匹配中国大陆运营商。 |
 | `Google` | `google` | Google 服务，包含 Gemini。 |
 | `GPT` | `openai` | OpenAI / ChatGPT。 |
 | `Claude` | `anthropic` | Claude。 |
