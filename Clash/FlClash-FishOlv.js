@@ -16,14 +16,14 @@ const main = (config) => {
   const iconBase = "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/";
   const icons = {
     PROXY: "Proxy",
-    GitHub: "GitHub",
+    GitHub: "GitHub_1",
     "AI-CN": "Final_1",
     AI: "Final_1",
-    AppleCN: "Apple",
+    AppleCN: "https://raw.githubusercontent.com/lige47/lige_icon/main/icon/03CNSoft/apple.png",
     Apple: "Apple",
     Meta: "Facebook",
     Microsoft: "Microsoft",
-    X: "X",
+    X: "https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/twitter(2).png",
     Telegram: "Telegram",
     PayPal: "PayPal",
     Steam: "Steam",
@@ -34,12 +34,14 @@ const main = (config) => {
     TikTok: "TikTok_2",
     Spotify: "Spotify",
     YouTube: "YouTube",
-    Google: "Google",
+    Google: "Google_Search",
     ChinaDomain: "China",
     ChinaIP: "China_Map"
   };
 
-  const icon = name => iconBase + icons[name] + ".png";
+  const icon = name => icons[name].startsWith("https://")
+    ? icons[name]
+    : iconBase + icons[name] + ".png";
 
   const base = "https://raw.githubusercontent.com/fisholv/Rules/main/Clash/Rules";
   const nodes = config.proxies;
