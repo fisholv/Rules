@@ -18,7 +18,7 @@ const main = (config) => {
     PROXY: "Proxy",
     GitHub: "GitHub_1",
     "AI-CN": "Final_1",
-    AI: "Final_1",
+    AI: "Final",
     AppleCN: "https://raw.githubusercontent.com/lige47/lige_icon/main/icon/03CNSoft/apple.png",
     Apple: "Apple",
     Meta: "Facebook",
