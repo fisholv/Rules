@@ -1,11 +1,11 @@
 # NAME: AppleCN
 # REPO: https://github.com/fisholv/Rules
-# HOST: 242
+# HOST: 243
 # HOST-SUFFIX: 62
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 304
+# TOTAL: 305
 # Upstream: MetaCubeX/meta-rules-dat geo/geosite/apple@cn.list
 HOST-SUFFIX,apple-appstore.cn,AppleCN
 HOST-SUFFIX,apple-dns.cn,AppleCN
@@ -143,6 +143,7 @@ HOST,cstat.apple.com,AppleCN
 HOST,cstat.cdn-apple.com,AppleCN
 HOST,dd-cdn.origin-apple.com.akadns.net,AppleCN
 HOST,dejavu.apple.com,AppleCN
+HOST,device-config.pcms.apple.com,AppleCN
 HOST,devimages-cdn.apple.com,AppleCN
 HOST,devstreaming-cdn.apple.com,AppleCN
 HOST,discussionschinese.apple.com,AppleCN

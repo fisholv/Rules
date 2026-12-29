@@ -1,11 +1,11 @@
 # NAME: Telegram
 # REPO: https://github.com/fisholv/Rules
 # HOST: 0
-# HOST-SUFFIX: 21
+# HOST-SUFFIX: 22
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 21
+# TOTAL: 22
 # Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/telegram.list
 HOST-SUFFIX,cdn-telegram.org,Telegram
 HOST-SUFFIX,comments.app,Telegram
@@ -13,6 +13,7 @@ HOST-SUFFIX,contest.com,Telegram
 HOST-SUFFIX,fragment.com,Telegram
 HOST-SUFFIX,graph.org,Telegram
 HOST-SUFFIX,quiz.directory,Telegram
+HOST-SUFFIX,stel.com,Telegram
 HOST-SUFFIX,t.me,Telegram
 HOST-SUFFIX,tdesktop.com,Telegram
 HOST-SUFFIX,telega.one,Telegram

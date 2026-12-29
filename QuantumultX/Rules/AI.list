@@ -1,11 +1,11 @@
 # NAME: AI
 # REPO: https://github.com/fisholv/Rules
-# HOST: 54
-# HOST-SUFFIX: 199
+# HOST: 55
+# HOST-SUFFIX: 200
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 253
+# TOTAL: 255
 # Upstream: MetaCubeX/meta-rules-dat geo/geosite/category-ai-!cn.list
 HOST-SUFFIX,agentclientprotocol.com,AI
 HOST-SUFFIX,ai.dev,AI
@@ -184,6 +184,7 @@ HOST-SUFFIX,searchgpt.com,AI
 HOST-SUFFIX,sider.ai,AI
 HOST-SUFFIX,sora.com,AI
 HOST-SUFFIX,spicywriter.com,AI
+HOST-SUFFIX,stitch.google.com,AI
 HOST-SUFFIX,stitch.withgoogle.com,AI
 HOST-SUFFIX,suno.ai,AI
 HOST-SUFFIX,suno.com,AI
@@ -258,5 +259,6 @@ HOST,production-copilot-host-westus.webpubsub.azure.com,AI
 HOST,production-openaicom-storage.azureedge.net,AI
 HOST,robinfrontend-pa.googleapis.com,AI
 HOST,servd-anthropic-website.b-cdn.net,AI
+HOST,stitch.googleapis.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients.google.com,AI
 HOST,webchannel-alkalimakersuite-pa.clients6.google.com,AI

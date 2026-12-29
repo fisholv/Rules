@@ -1,11 +1,11 @@
 # NAME: Google
 # REPO: https://github.com/fisholv/Rules
 # HOST: 31
-# HOST-SUFFIX: 834
+# HOST-SUFFIX: 848
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 865
+# TOTAL: 879
 # Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/google.list
 HOST-SUFFIX,0emm.com,Google
 HOST-SUFFIX,1e100.net,Google
@@ -699,11 +699,16 @@ HOST-SUFFIX,youtube.co.hu,Google
 HOST-SUFFIX,youtube.co.id,Google
 HOST-SUFFIX,youtube.co.il,Google
 HOST-SUFFIX,youtube.co.in,Google
+HOST-SUFFIX,youtube.co.it,Google
 HOST-SUFFIX,youtube.co.jp,Google
 HOST-SUFFIX,youtube.co.ke,Google
 HOST-SUFFIX,youtube.co.kr,Google
 HOST-SUFFIX,youtube.co.ma,Google
+HOST-SUFFIX,youtube.co.me,Google
+HOST-SUFFIX,youtube.co.ni,Google
+HOST-SUFFIX,youtube.co.nl,Google
 HOST-SUFFIX,youtube.co.nz,Google
+HOST-SUFFIX,youtube.co.rs,Google
 HOST-SUFFIX,youtube.co.th,Google
 HOST-SUFFIX,youtube.co.tz,Google
 HOST-SUFFIX,youtube.co.ug,Google
@@ -721,6 +726,7 @@ HOST-SUFFIX,youtube.com.bo,Google
 HOST-SUFFIX,youtube.com.br,Google
 HOST-SUFFIX,youtube.com.by,Google
 HOST-SUFFIX,youtube.com.co,Google
+HOST-SUFFIX,youtube.com.cy,Google
 HOST-SUFFIX,youtube.com.do,Google
 HOST-SUFFIX,youtube.com.ec,Google
 HOST-SUFFIX,youtube.com.ee,Google
@@ -734,6 +740,7 @@ HOST-SUFFIX,youtube.com.hn,Google
 HOST-SUFFIX,youtube.com.hr,Google
 HOST-SUFFIX,youtube.com.jm,Google
 HOST-SUFFIX,youtube.com.jo,Google
+HOST-SUFFIX,youtube.com.kh,Google
 HOST-SUFFIX,youtube.com.kw,Google
 HOST-SUFFIX,youtube.com.lb,Google
 HOST-SUFFIX,youtube.com.lv,Google
@@ -766,6 +773,7 @@ HOST-SUFFIX,youtube.cr,Google
 HOST-SUFFIX,youtube.cz,Google
 HOST-SUFFIX,youtube.de,Google
 HOST-SUFFIX,youtube.dk,Google
+HOST-SUFFIX,youtube.ec,Google
 HOST-SUFFIX,youtube.ee,Google
 HOST-SUFFIX,youtube.es,Google
 HOST-SUFFIX,youtube.fi,Google
@@ -774,8 +782,10 @@ HOST-SUFFIX,youtube.ge,Google
 HOST-SUFFIX,youtube.gr,Google
 HOST-SUFFIX,youtube.gt,Google
 HOST-SUFFIX,youtube.hk,Google
+HOST-SUFFIX,youtube.hn,Google
 HOST-SUFFIX,youtube.hr,Google
 HOST-SUFFIX,youtube.hu,Google
+HOST-SUFFIX,youtube.id,Google
 HOST-SUFFIX,youtube.ie,Google
 HOST-SUFFIX,youtube.in,Google
 HOST-SUFFIX,youtube.iq,Google
@@ -786,6 +796,7 @@ HOST-SUFFIX,youtube.jp,Google
 HOST-SUFFIX,youtube.kr,Google
 HOST-SUFFIX,youtube.kz,Google
 HOST-SUFFIX,youtube.la,Google
+HOST-SUFFIX,youtube.li,Google
 HOST-SUFFIX,youtube.lk,Google
 HOST-SUFFIX,youtube.lt,Google
 HOST-SUFFIX,youtube.lu,Google
@@ -827,6 +838,7 @@ HOST-SUFFIX,youtube.ua,Google
 HOST-SUFFIX,youtube.ug,Google
 HOST-SUFFIX,youtube.uy,Google
 HOST-SUFFIX,youtube.vn,Google
+HOST-SUFFIX,youtubebrandcast.com,Google
 HOST-SUFFIX,youtubeeducation.com,Google
 HOST-SUFFIX,youtubefanfest.com,Google
 HOST-SUFFIX,youtubegaming.com,Google
@@ -838,6 +850,8 @@ HOST-SUFFIX,youtubego.id,Google
 HOST-SUFFIX,youtubego.in,Google
 HOST-SUFFIX,youtubekids.com,Google
 HOST-SUFFIX,youtubemobilesupport.com,Google
+HOST-SUFFIX,youtubemusic.com,Google
+HOST-SUFFIX,youtubetv.com,Google
 HOST-SUFFIX,yt.be,Google
 HOST-SUFFIX,ytimg.com,Google
 HOST-SUFFIX,zukunftswerkstatt.de,Google

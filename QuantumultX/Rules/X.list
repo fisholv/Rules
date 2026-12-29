@@ -1,11 +1,11 @@
 # NAME: X
 # REPO: https://github.com/fisholv/Rules
-# HOST: 0
+# HOST: 1
 # HOST-SUFFIX: 28
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 28
+# TOTAL: 29
 # Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/x.list
 HOST-SUFFIX,ads-twitter.com,X
 HOST-SUFFIX,cms-twdigitalassets.com,X
@@ -35,3 +35,4 @@ HOST-SUFFIX,twvid.com,X
 HOST-SUFFIX,vine.co,X
 HOST-SUFFIX,x.ai,X
 HOST-SUFFIX,x.com,X
+HOST,o30969.ingest.us.sentry.io,X
