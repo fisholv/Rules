@@ -1,11 +1,11 @@
 # NAME: HBO
 # REPO: https://github.com/fisholv/Rules
-# HOST: 0
+# HOST: 1
 # HOST-SUFFIX: 65
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 65
+# TOTAL: 66
 # Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/hbo.list
 HOST-SUFFIX,beforeigners.com,HBO
 HOST-SUFFIX,brightline.tv,HBO
@@ -72,3 +72,4 @@ HOST-SUFFIX,homeboxoffice.com,HBO
 HOST-SUFFIX,max.com,HBO
 HOST-SUFFIX,maxgo.com,HBO
 HOST-SUFFIX,redbyhbo.com,HBO
+HOST,d1mgq2hv32qvw2.cloudfront.net,HBO

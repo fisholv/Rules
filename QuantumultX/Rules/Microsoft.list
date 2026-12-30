@@ -1,11 +1,11 @@
 # NAME: Microsoft
 # REPO: https://github.com/fisholv/Rules
 # HOST: 17
-# HOST-SUFFIX: 624
+# HOST-SUFFIX: 627
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 641
+# TOTAL: 644
 # Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/microsoft.list
 HOST-SUFFIX,1drv.com,Microsoft
 HOST-SUFFIX,1drv.ms,Microsoft
@@ -96,6 +96,7 @@ HOST-SUFFIX,azurecosmosdb.info,Microsoft
 HOST-SUFFIX,azurecosmosdb.net,Microsoft
 HOST-SUFFIX,azurecr-test.cn,Microsoft
 HOST-SUFFIX,azurecr.cn,Microsoft
+HOST-SUFFIX,azurecr.io,Microsoft
 HOST-SUFFIX,azuredatabricks.net,Microsoft
 HOST-SUFFIX,azuredevopslaunch.com,Microsoft
 HOST-SUFFIX,azuredigitaltwin.com,Microsoft
@@ -245,6 +246,7 @@ HOST-SUFFIX,ie9.com,Microsoft
 HOST-SUFFIX,imaginecup.pl,Microsoft
 HOST-SUFFIX,ingads.com,Microsoft
 HOST-SUFFIX,insiderdevtour.com,Microsoft
+HOST-SUFFIX,int-azure-api.net,Microsoft
 HOST-SUFFIX,internetexplorer.co,Microsoft
 HOST-SUFFIX,internetexplorer.com,Microsoft
 HOST-SUFFIX,intunewiki.com,Microsoft
@@ -593,6 +595,7 @@ HOST-SUFFIX,wbd.ms,Microsoft
 HOST-SUFFIX,what-fan.net,Microsoft
 HOST-SUFFIX,windows,Microsoft
 HOST-SUFFIX,windows-int.net,Microsoft
+HOST-SUFFIX,windows-ppe.net,Microsoft
 HOST-SUFFIX,windows.com,Microsoft
 HOST-SUFFIX,windows.net,Microsoft
 HOST-SUFFIX,windows.nl,Microsoft

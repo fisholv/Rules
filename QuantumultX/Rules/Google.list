@@ -1,11 +1,11 @@
 # NAME: Google
 # REPO: https://github.com/fisholv/Rules
 # HOST: 31
-# HOST-SUFFIX: 848
+# HOST-SUFFIX: 849
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 879
+# TOTAL: 880
 # Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/google.list
 HOST-SUFFIX,0emm.com,Google
 HOST-SUFFIX,1e100.net,Google
@@ -255,6 +255,7 @@ HOST-SUFFIX,google-analytics.com,Google
 HOST-SUFFIX,google-syndication.com,Google
 HOST-SUFFIX,google.ad,Google
 HOST-SUFFIX,google.ae,Google
+HOST-SUFFIX,google.ai,Google
 HOST-SUFFIX,google.al,Google
 HOST-SUFFIX,google.am,Google
 HOST-SUFFIX,google.as,Google

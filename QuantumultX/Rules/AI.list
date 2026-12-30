@@ -1,11 +1,11 @@
 # NAME: AI
 # REPO: https://github.com/fisholv/Rules
 # HOST: 55
-# HOST-SUFFIX: 200
+# HOST-SUFFIX: 201
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 255
+# TOTAL: 256
 # Upstream: MetaCubeX/meta-rules-dat geo/geosite/category-ai-!cn.list
 HOST-SUFFIX,agentclientprotocol.com,AI
 HOST-SUFFIX,ai.dev,AI
@@ -102,6 +102,7 @@ HOST-SUFFIX,gemini.gstatic.com,AI
 HOST-SUFFIX,gemma.ai,AI
 HOST-SUFFIX,generativeai.google,AI
 HOST-SUFFIX,githubcopilot.com,AI
+HOST-SUFFIX,google.ai,AI
 HOST-SUFFIX,grazie.ai,AI
 HOST-SUFFIX,grazie.aws.intellij.net,AI
 HOST-SUFFIX,grok.com,AI
