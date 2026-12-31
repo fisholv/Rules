@@ -1,11 +1,11 @@
 # NAME: Porn
 # REPO: https://github.com/fisholv/Rules
 # HOST: 3
-# HOST-SUFFIX: 6515
+# HOST-SUFFIX: 6516
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 6518
+# TOTAL: 6519
 # Upstream: MetaCubeX/meta-rules-dat geo/geosite/category-porn.list
 HOST-SUFFIX,02weqj32.com,Porn
 HOST-SUFFIX,04647.club,Porn
@@ -3962,6 +3962,7 @@ HOST-SUFFIX,nudekenya.com,Porn
 HOST-SUFFIX,nudelive.com,Porn
 HOST-SUFFIX,nudematurewomenpics.com,Porn
 HOST-SUFFIX,nudemilfporn.com,Porn
+HOST-SUFFIX,nudeov.com,Porn
 HOST-SUFFIX,nudes7.com,Porn
 HOST-SUFFIX,nudespree.com,Porn
 HOST-SUFFIX,nudeteen.org,Porn
