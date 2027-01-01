@@ -1,11 +1,11 @@
 # NAME: Game
 # REPO: https://github.com/fisholv/Rules
 # HOST: 97
-# HOST-SUFFIX: 1115
+# HOST-SUFFIX: 1117
 # HOST-KEYWORD: 0
 # IP-CIDR: 0
 # IP6-CIDR: 0
-# TOTAL: 1212
+# TOTAL: 1214
 # Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/category-games.list
 HOST-SUFFIX,100classicbooks.com,Game
 HOST-SUFFIX,123u.com,Game
@@ -390,6 +390,7 @@ HOST-SUFFIX,humblebundle.com,Game
 HOST-SUFFIX,hutpromos.com,Game
 HOST-SUFFIX,hycdn.cn,Game
 HOST-SUFFIX,hycdn.com,Game
+HOST-SUFFIX,hyhudong.com,Game
 HOST-SUFFIX,hypergryph.cn,Game
 HOST-SUFFIX,hypergryph.com,Game
 HOST-SUFFIX,hypergryph.com.cn,Game
@@ -493,6 +494,7 @@ HOST-SUFFIX,mail4399.com,Game
 HOST-SUFFIX,maimai.wahlap.com,Game
 HOST-SUFFIX,maindown4399.com,Game
 HOST-SUFFIX,makearmanotwar.com,Game
+HOST-SUFFIX,manjuu.com,Game
 HOST-SUFFIX,marioandluigidreamteam.com,Game
 HOST-SUFFIX,mariobroswii.com,Game
 HOST-SUFFIX,mariokart.cn,Game
