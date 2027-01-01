@@ -54,6 +54,7 @@
 | `Netflix` | `netflix` | Netflix。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `Nintendo` | `nintendo` | Nintendo 游戏服务。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `PayPal` | `paypal` | PayPal。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
+| `PikPak` | `pikpak` | PikPak 云盘及相关服务。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `Porn` | `category-porn` | 上游成人内容分类。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `PrimeVideo` | `primevideo` | Prime Video。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
 | `Reddit` | `reddit` | Reddit。 | [QX](QuantumultX/README.md#规则列表) · [小火箭](Shadowrocket/README.md#规则列表) · [Clash](Clash/README.md#规则列表) |
@@ -80,7 +81,7 @@
 1. `VoWiFi`
 2. `AI-CN`（直连）
 3. `AI`（按客户端策略设置）
-4. `BiliBili`、`Bahamut`、`Steam`、`Nintendo`、`PayPal`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
+4. `BiliBili`、`Bahamut`、`Steam`、`Nintendo`、`PayPal`、`PikPak`、`X`、`YouTube`、`Spotify`、`GitHub`、`Disney`、`TikTok`、`Telegram`
 5. `Game`、`Apple`、`Microsoft`、`Meta`、`Google`
 6. `ChinaDomain`、`ChinaIP`
 7. 最后由客户端配置中的兜底规则处理未命中流量

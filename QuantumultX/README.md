@@ -40,6 +40,7 @@ https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/AI.list, 
 | `Netflix` | [Netflix](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Netflix.list) |
 | `Nintendo` | [Nintendo](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Nintendo.list) |
 | `PayPal` | [PayPal](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/PayPal.list) |
+| `PikPak` | [PikPak](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/PikPak.list) |
 | `Porn` | [Porn](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Porn.list) |
 | `PrimeVideo` | [PrimeVideo](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/PrimeVideo.list) |
 | `Reddit` | [Reddit](https://raw.githubusercontent.com/fisholv/Rules/main/QuantumultX/Rules/Reddit.list) |

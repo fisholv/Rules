@@ -41,6 +41,7 @@ FINAL,Proxy
 | `Netflix` | [Netflix](https://raw.githubusercontent.com/fisholv/Rules/main/Shadowrocket/Rules/Netflix.list) |
 | `Nintendo` | [Nintendo](https://raw.githubusercontent.com/fisholv/Rules/main/Shadowrocket/Rules/Nintendo.list) |
 | `PayPal` | [PayPal](https://raw.githubusercontent.com/fisholv/Rules/main/Shadowrocket/Rules/PayPal.list) |
+| `PikPak` | [PikPak](https://raw.githubusercontent.com/fisholv/Rules/main/Shadowrocket/Rules/PikPak.list) |
 | `Porn` | [Porn](https://raw.githubusercontent.com/fisholv/Rules/main/Shadowrocket/Rules/Porn.list) |
 | `PrimeVideo` | [PrimeVideo](https://raw.githubusercontent.com/fisholv/Rules/main/Shadowrocket/Rules/PrimeVideo.list) |
 | `Reddit` | [Reddit](https://raw.githubusercontent.com/fisholv/Rules/main/Shadowrocket/Rules/Reddit.list) |

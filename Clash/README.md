@@ -61,6 +61,7 @@ rules:
 | `Netflix` | [Netflix](https://raw.githubusercontent.com/fisholv/Rules/main/Clash/Rules/Netflix.list) |
 | `Nintendo` | [Nintendo](https://raw.githubusercontent.com/fisholv/Rules/main/Clash/Rules/Nintendo.list) |
 | `PayPal` | [PayPal](https://raw.githubusercontent.com/fisholv/Rules/main/Clash/Rules/PayPal.list) |
+| `PikPak` | [PikPak](https://raw.githubusercontent.com/fisholv/Rules/main/Clash/Rules/PikPak.list) |
 | `Porn` | [Porn](https://raw.githubusercontent.com/fisholv/Rules/main/Clash/Rules/Porn.list) |
 | `PrimeVideo` | [PrimeVideo](https://raw.githubusercontent.com/fisholv/Rules/main/Clash/Rules/PrimeVideo.list) |
 | `Reddit` | [Reddit](https://raw.githubusercontent.com/fisholv/Rules/main/Clash/Rules/Reddit.list) |

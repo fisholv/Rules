@@ -1,7 +1,7 @@
 const main = (config) => {
   const categories = [
     "GitHub", "AI-CN", "AI", "AppleCN", "Apple",
-    "Meta", "Microsoft", "X", "Telegram", "PayPal",
+    "Meta", "Microsoft", "X", "Telegram", "PayPal", "PikPak",
     "Steam", "Game", "BiliBili", "Netflix", "Disney",
     "TikTok", "Spotify", "YouTube", "Google",
     "ChinaDomain", "ChinaIP"
@@ -26,6 +26,7 @@ const main = (config) => {
     X: "https://raw.githubusercontent.com/lige47/lige_icon/main/icon/04ProxySoft/twitter(2).png",
     Telegram: "Telegram",
     PayPal: "PayPal",
+    PikPak: "https://raw.githubusercontent.com/lige47/lige_icon/main/icon/03CNSoft/pikpak.png",
     Steam: "Steam",
     Game: "Game",
     BiliBili: "bilibili_4",

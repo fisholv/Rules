@@ -36,6 +36,7 @@ UPSTREAM_CATEGORIES = (
     ("Microsoft", "microsoft"),
     ("Steam", "steam"),
     ("PayPal", "paypal"),
+    ("PikPak", "pikpak"),
     ("X", "x"),
     ("YouTube", "youtube"),
     ("Spotify", "spotify"),

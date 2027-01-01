@@ -1,0 +1,16 @@
+# NAME: PikPak
+# REPO: https://github.com/fisholv/Rules
+# HOST: 1
+# HOST-SUFFIX: 6
+# HOST-KEYWORD: 0
+# IP-CIDR: 0
+# IP6-CIDR: 0
+# TOTAL: 7
+# Upstream: MetaCubeX/meta-rules-dat meta/geo/geosite/pikpak.list
+HOST-SUFFIX,mypikpak.com,PikPak
+HOST-SUFFIX,mypikpak.net,PikPak
+HOST-SUFFIX,pickpackapp.com,PikPak
+HOST-SUFFIX,pikpak.io,PikPak
+HOST-SUFFIX,pikpak.me,PikPak
+HOST-SUFFIX,pikpakdrive.com,PikPak
+HOST,o4504926511693824.ingest.sentry.io,PikPak
